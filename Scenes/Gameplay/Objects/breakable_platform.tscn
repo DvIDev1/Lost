@@ -1,0 +1,153 @@
+[gd_scene load_steps=16 format=3 uid="uid://srigikppaktx"]
+
+[ext_resource type="Script" path="res://Scripts/Objects/breakable_platform.gd" id="1_iuyj2"]
+[ext_resource type="PackedScene" uid="uid://b4bp26kgw4f7n" path="res://Assets/environment/more props/metallplattform.glb" id="2_svif5"]
+[ext_resource type="Material" uid="uid://dg2w7eegtilqd" path="res://Assets/Shader/outlines.tres" id="3_tm770"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oexni"]
+albedo_color = Color(0.309804, 0.101961, 0.109804, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_086d7"]
+size = Vector3(4.2374, 0.345688, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6s6jk"]
+size = Vector3(4.237, 0.0466309, 1)
+
+[sub_resource type="Animation" id="Animation_fwn3f"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("metallplattform:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.04479, 0.486759, 0.0497962)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Collider:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.00523484, 0.441528, -0.000182629)]
+}
+
+[sub_resource type="Animation" id="Animation_0tkxh"]
+resource_name = "break"
+length = 1.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("metallplattform:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.04479, 0.486759, 0.0497962), Vector3(-0.045, 0.4, 0.05), Vector3(-0.04479, 0.486759, 0.0497962), Vector3(-0.045, 0.4, 0.05), Vector3(-0.04479, 0.486759, 0.0497962), Vector3(-0.045, 0.4, 0.05), Vector3(-0.04479, 0.486759, 0.0497962), Vector3(-0.045, 0.4, 0.05), Vector3(-0.04479, 0.486759, 0.0497962), Vector3(-0.045, 0.4, 0.05), Vector3(-0.04479, 0.486759, 0.0497962), Vector3(-0.045, 0.4, 0.05), Vector3(-0.04479, 0.486759, 0.0497962), Vector3(-0.045, 0.4, 0.05)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Collider:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.00523484, 0.441528, -0.000182629), Vector3(-0.005, 0.4, 0), Vector3(-0.00523484, 0.441528, -0.000182629), Vector3(-0.005, 0.4, 0), Vector3(-0.00523484, 0.441528, -0.000182629), Vector3(-0.005, 0.4, 0), Vector3(-0.00523484, 0.441528, -0.000182629), Vector3(-0.005, 0.4, 0), Vector3(-0.00523484, 0.441528, -0.000182629), Vector3(-0.005, 0.4, 0), Vector3(-0.00523484, 0.441528, -0.000182629), Vector3(-0.005, 0.4, 0), Vector3(-0.00523484, 0.441528, -0.000182629), Vector3(-0.005, 0.4, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_dyy08"]
+resource_name = "respawn"
+length = 5.0
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hspxl"]
+_data = {
+"RESET": SubResource("Animation_fwn3f"),
+"break": SubResource("Animation_0tkxh"),
+"respawn": SubResource("Animation_dyy08")
+}
+
+[sub_resource type="Curve" id="Curve_tmekv"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.499246, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_q5wrv"]
+curve = SubResource("Curve_tmekv")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_x04rv"]
+emission_shape_scale = Vector3(2, 0.2, 0.2)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+scale_min = 0.5
+scale_curve = SubResource("CurveTexture_q5wrv")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4j3t6"]
+emission_enabled = true
+emission = Color(0.337255, 0.337255, 0.337255, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_tal5d"]
+material = SubResource("StandardMaterial3D_4j3t6")
+radius = 0.1
+height = 0.2
+radial_segments = 4
+rings = 1
+
+[node name="Breakable Platform" type="StaticBody3D"]
+script = ExtResource("1_iuyj2")
+
+[node name="Platform" type="CSGBox3D" parent="."]
+transform = Transform3D(2.89969, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+size = Vector3(1.5, 1, 1)
+material = SubResource("StandardMaterial3D_oexni")
+
+[node name="Area3D" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.38419e-07, 0)
+
+[node name="AreaCollision" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(1.0249, 0, 0, 0, 1.0249, 0, 0, 0, 1.0249, 0.00287247, 0.567383, 0)
+shape = SubResource("BoxShape3D_086d7")
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00523484, 0.441528, -0.000182629)
+shape = SubResource("BoxShape3D_6s6jk")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_hspxl")
+}
+
+[node name="MovablePlatformsParticle" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.258638, 0)
+emitting = false
+amount = 16
+lifetime = 0.6
+speed_scale = 0.7
+process_material = SubResource("ParticleProcessMaterial_x04rv")
+draw_pass_1 = SubResource("SphereMesh_tal5d")
+
+[node name="metallplattform" parent="." instance=ExtResource("2_svif5")]
+transform = Transform3D(2.57007, 0, 0, 0, 1.17675, 0, 0, 0, 1.64106, -0.04479, 0.486759, 0.0497962)
+
+[node name="Plane" parent="metallplattform" index="0"]
+transform = Transform3D(1, 0, 0, 0, 2.15303, 0, 0, 0, 1, 0, -0.0735414, 0)
+material_overlay = ExtResource("3_tm770")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]
+[connection signal="animation_changed" from="AnimationPlayer" to="." method="_on_animation_player_animation_changed"]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+
+[editable path="metallplattform"]

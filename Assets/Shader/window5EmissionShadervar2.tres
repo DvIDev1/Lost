@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" load_steps=3 format=3 uid="uid://cw845dbttpbnw"]
+
+[ext_resource type="Texture2D" uid="uid://338xgfa0efvl" path="res://Assets/environment/housestuff/windows/Textures/window5_var2base.png" id="1_s3cdp"]
+[ext_resource type="Texture2D" uid="uid://dauat53mmwwf4" path="res://Assets/environment/housestuff/windows/Textures/window5_var2emission.png" id="2_maw0f"]
+
+[resource]
+albedo_texture = ExtResource("1_s3cdp")
+emission_enabled = true
+emission_energy_multiplier = 0.45
+emission_texture = ExtResource("2_maw0f")

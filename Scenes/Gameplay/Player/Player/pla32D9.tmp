@@ -1,0 +1,54 @@
+[gd_scene load_steps=12 format=3 uid="uid://bqlk38pxrmvnk"]
+
+[ext_resource type="Script" path="res://Scripts/Gameplay/Player/player.gd" id="1_amsr5"]
+[ext_resource type="Script" path="res://Scripts/Gameplay/Player/player_state.gd" id="1_iycbu"]
+[ext_resource type="Script" path="res://Scripts/System/StateMachine/state_machine.gd" id="2_f6d74"]
+[ext_resource type="Script" path="res://Scripts/System/StateMachine/States/idle.gd" id="4_0gwpv"]
+[ext_resource type="Script" path="res://Scripts/System/StateMachine/States/falling.gd" id="5_bpj0j"]
+[ext_resource type="Script" path="res://Scripts/System/StateMachine/States/jumping.gd" id="5_r84gt"]
+[ext_resource type="Script" path="res://Scripts/System/StateMachine/States/doublejump.gd" id="7_b6dxe"]
+[ext_resource type="Script" path="res://Scripts/System/StateMachine/States/walking.gd" id="8_dve2b"]
+[ext_resource type="Script" path="res://Scripts/System/StateMachine/States/running.gd" id="9_dc68q"]
+[ext_resource type="Script" path="res://Scripts/System/StateMachine/States/walljump.gd" id="10_fk0ka"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6s03r"]
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_amsr5")
+MAX_SPEED = 5
+Acceleration = 0.02
+Sprint_Acceleration = 0.04
+Aerial_Acceleration = 0.04
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_6s03r")
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("2_f6d74")
+initial_state = NodePath("Idle")
+
+[node name="player_state" type="Node" parent="StateMachine"]
+script = ExtResource("1_iycbu")
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("4_0gwpv")
+
+[node name="Falling" type="Node" parent="StateMachine"]
+script = ExtResource("5_bpj0j")
+
+[node name="Jumping" type="Node" parent="StateMachine"]
+script = ExtResource("5_r84gt")
+
+[node name="Doublejump" type="Node" parent="StateMachine"]
+script = ExtResource("7_b6dxe")
+
+[node name="Walking" type="Node" parent="StateMachine"]
+script = ExtResource("8_dve2b")
+
+[node name="Running" type="Node" parent="StateMachine"]
+script = ExtResource("9_dc68q")
+
+[node name="Walljump" type="Node" parent="StateMachine"]
+script = ExtResource("10_fk0ka")

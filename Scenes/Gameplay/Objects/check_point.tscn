@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3 uid="uid://bfbtyhf0rtm6a"]
+
+[ext_resource type="Script" path="res://Scripts/Objects/check_point.gd" id="1_mex3e"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kxn5l"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g64ob"]
+size = Vector3(1, 1.48544, 1.55273)
+
+[node name="CheckPoint" type="StaticBody3D"]
+script = ExtResource("1_mex3e")
+
+[node name="PlaceHolder" type="CSGBox3D" parent="."]
+visible = false
+layers = 2
+material_override = SubResource("StandardMaterial3D_kxn5l")
+
+[node name="Area3D" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.412335, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(1.92329, 0, 0, 0, 2.83825, 0, 0, 0, 1.35028, 0, -0.0923091, 0.276367)
+shape = SubResource("BoxShape3D_g64ob")
+
+[connection signal="child_entered_tree" from="." to="." method="_on_child_entered_tree"]
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

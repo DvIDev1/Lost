@@ -1,0 +1,188 @@
+[gd_scene load_steps=17 format=3 uid="uid://bqlk38pxrmvnk"]
+
+[ext_resource type="Script" path="res://Scripts/Gameplay/Player/player.gd" id="1_amsr5"]
+[ext_resource type="Script" path="res://Scripts/Gameplay/Player/player_state.gd" id="1_iycbu"]
+[ext_resource type="PackedScene" uid="uid://dh008msaynhr3" path="res://Assets/Player/PlayerPlaceholder_test2.blend" id="2_an7i1"]
+[ext_resource type="Script" path="res://Scripts/System/StateMachine/state_machine.gd" id="2_f6d74"]
+[ext_resource type="Script" path="res://Scripts/System/StateMachine/States/idle.gd" id="4_0gwpv"]
+[ext_resource type="Script" path="res://Scripts/System/StateMachine/States/falling.gd" id="5_bpj0j"]
+[ext_resource type="Script" path="res://Scripts/System/StateMachine/States/jumping.gd" id="5_r84gt"]
+[ext_resource type="Script" path="res://Scripts/System/StateMachine/States/doublejump.gd" id="7_b6dxe"]
+[ext_resource type="Script" path="res://Scripts/System/StateMachine/States/walking.gd" id="8_dve2b"]
+[ext_resource type="Script" path="res://Scripts/System/StateMachine/States/running.gd" id="9_dc68q"]
+[ext_resource type="Script" path="res://Scripts/System/StateMachine/States/walljump.gd" id="10_fk0ka"]
+[ext_resource type="Script" path="res://Scripts/System/StateMachine/States/dead.gd" id="12_nldtq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6s03r"]
+size = Vector3(1, 4.67519, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o7eqt"]
+transparency = 1
+albedo_color = Color(1, 0, 1, 0.34902)
+emission_enabled = true
+emission = Color(0.389287, 0.389287, 0.389287, 1)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_5swcc"]
+lifetime_randomness = 1.0
+initial_velocity_min = -5.0
+initial_velocity_max = 5.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_xre2t"]
+
+[node name="Player" type="CharacterBody3D"]
+platform_on_leave = 2
+script = ExtResource("1_amsr5")
+jump_time_to_peak = 0.8
+jump_time_to_descent = 0.6
+walljump_boost = 2.0
+Aerial_Acceleration = 0.04
+
+[node name="PlayerPlaceholder" parent="." instance=ExtResource("2_an7i1")]
+
+[node name="Skeleton3D" parent="PlayerPlaceholder/human" index="0"]
+bones/0/rotation = Quaternion(0.0237608, 1.19176e-07, 2.8325e-09, 0.999718)
+bones/0/scale = Vector3(1, 1, 1)
+bones/5/rotation = Quaternion(-0.0653345, 0.0942835, -0.816515, 0.565814)
+bones/6/rotation = Quaternion(0.0501719, 0.0357276, -0.195951, 0.978678)
+bones/6/scale = Vector3(1, 1, 1)
+bones/7/rotation = Quaternion(0.229286, -0.0161734, -0.0451454, 0.972177)
+bones/7/scale = Vector3(1, 1, 1)
+bones/8/rotation = Quaternion(0.0287368, -0.00195369, -0.0235083, 0.999309)
+bones/8/scale = Vector3(1, 1, 1)
+bones/9/rotation = Quaternion(0.0458798, 0.000171899, -0.00918249, 0.998905)
+bones/9/scale = Vector3(1, 1, 1)
+bones/10/rotation = Quaternion(0.026489, 0.000717289, -0.0169049, 0.999506)
+bones/12/rotation = Quaternion(0.103077, 0.000288937, -0.0249346, 0.994361)
+bones/13/scale = Vector3(1, 1, 1)
+bones/15/rotation = Quaternion(0.229286, 0.0161736, 0.0451455, 0.972177)
+bones/16/rotation = Quaternion(0.0287368, 0.00195365, 0.0235083, 0.999309)
+bones/17/rotation = Quaternion(0.0458799, -0.000172, 0.00918258, 0.998905)
+bones/18/rotation = Quaternion(0.0264891, -0.000717579, 0.0169049, 0.999506)
+bones/19/rotation = Quaternion(0.0213411, -0.00309098, 0.0522404, 0.998402)
+bones/19/scale = Vector3(1, 1, 1)
+bones/20/rotation = Quaternion(0.103077, -0.000288952, 0.0249347, 0.994361)
+bones/21/rotation = Quaternion(0.70654, -0.0283182, -0.706539, 0.0283179)
+bones/21/scale = Vector3(1, 1, 1.00001)
+bones/22/rotation = Quaternion(1.51446e-08, -1.24774e-07, -0.0810786, 0.996708)
+bones/23/rotation = Quaternion(-1.56176e-07, 3.59732e-07, 0.450692, 0.892679)
+bones/27/scale = Vector3(1, 1, 1)
+bones/28/rotation = Quaternion(-3.6398e-07, -2.74406e-07, -0.351307, 0.93626)
+bones/29/rotation = Quaternion(0.0682429, 0.164559, 0.929553, 0.322793)
+bones/29/scale = Vector3(1, 1, 1)
+bones/30/rotation = Quaternion(0.272029, 0.66511, -0.634229, -0.285275)
+bones/30/scale = Vector3(1, 1, 1)
+bones/31/rotation = Quaternion(-0.0682429, 0.164559, 0.929553, -0.322793)
+bones/31/scale = Vector3(1, 1, 1)
+bones/32/rotation = Quaternion(-0.272029, 0.66511, -0.634229, 0.285275)
+bones/32/scale = Vector3(1, 1, 1)
+bones/33/rotation = Quaternion(-0.487979, -0.511739, 0.487979, 0.511739)
+bones/33/scale = Vector3(1, 1, 1)
+bones/34/rotation = Quaternion(-0.487979, 0.511739, -0.487979, 0.511739)
+bones/34/scale = Vector3(1, 1, 1)
+bones/35/rotation = Quaternion(0.511739, -0.487979, -0.511739, 0.487979)
+bones/35/scale = Vector3(1, 1, 1)
+bones/36/rotation = Quaternion(0.511739, 0.487979, 0.511739, 0.487979)
+bones/36/scale = Vector3(1, 1, 1)
+
+[node name="Skeleton3D" parent="PlayerPlaceholder/hase_001" index="0"]
+bones/0/rotation = Quaternion(0.110801, 0, 0, 0.993843)
+bones/2/rotation = Quaternion(0.060155, -1.00105e-18, -6.03273e-20, 0.998189)
+bones/3/scale = Vector3(1, 1, 1)
+bones/4/rotation = Quaternion(-0.220627, -0.0370892, -0.161581, 0.961166)
+bones/4/scale = Vector3(1, 1, 1)
+bones/6/rotation = Quaternion(-3.25606e-07, -1.19115e-07, 0.0822322, 0.996613)
+bones/6/scale = Vector3(1, 1, 1)
+bones/7/rotation = Quaternion(1.61781e-07, 4.73161e-08, 0.118823, 0.992915)
+bones/8/rotation = Quaternion(-0.220627, 0.0370893, 0.161581, 0.961166)
+bones/8/scale = Vector3(1, 1, 1)
+bones/9/rotation = Quaternion(3.3789e-07, 1.7804e-08, -0.0606783, 0.998157)
+bones/10/rotation = Quaternion(-3.10439e-07, 1.15218e-07, -0.082232, 0.996613)
+bones/11/rotation = Quaternion(1.25427e-07, -4.28184e-08, -0.118823, 0.992915)
+bones/12/rotation = Quaternion(-0.232348, -0.0614671, 0.881768, -0.40586)
+bones/12/scale = Vector3(1, 1, 1)
+bones/13/rotation = Quaternion(0.00641476, 1.52733e-07, -0.0100292, 0.999929)
+bones/13/scale = Vector3(1, 1, 1)
+bones/14/rotation = Quaternion(0.017777, 2.34821e-07, -0.0277913, 0.999456)
+bones/15/rotation = Quaternion(0.0223324, -3.43196e-07, -0.0349134, 0.999141)
+bones/16/rotation = Quaternion(0.232348, -0.0614671, 0.881768, 0.40586)
+bones/16/scale = Vector3(1, 1, 1)
+bones/17/rotation = Quaternion(0.00641449, -1.56466e-07, 0.0100288, 0.999929)
+bones/17/scale = Vector3(1, 1, 1)
+bones/18/rotation = Quaternion(0.0177772, -2.27308e-07, 0.0277915, 0.999456)
+bones/18/scale = Vector3(1, 1, 1)
+bones/19/rotation = Quaternion(0.0223324, 3.5077e-07, 0.0349135, 0.999141)
+bones/20/rotation = Quaternion(0.710042, 0.0462657, -0.702609, 0.00634188)
+bones/20/scale = Vector3(1.00001, 1, 1.00001)
+bones/21/rotation = Quaternion(0.253863, -0.0581124, -0.322131, 0.910169)
+bones/22/scale = Vector3(1, 1, 1)
+bones/23/rotation = Quaternion(0.0906006, 0.00107429, -0.127761, 0.987658)
+bones/25/rotation = Quaternion(0.253863, 0.0581123, 0.322131, 0.910169)
+bones/26/rotation = Quaternion(-0.250441, -0.0729908, -0.446278, 0.85603)
+bones/26/scale = Vector3(1, 1, 1)
+bones/27/rotation = Quaternion(0.0906003, -0.00107432, 0.127761, 0.987658)
+bones/27/scale = Vector3(1, 1, 1)
+bones/28/rotation = Quaternion(-0.298378, -0.190768, 0.892691, -0.278711)
+bones/28/scale = Vector3(1, 1, 1)
+bones/29/rotation = Quaternion(0.298378, -0.190768, 0.892692, 0.278711)
+bones/29/scale = Vector3(1, 1, 1)
+bones/30/rotation = Quaternion(-0.696299, -0.0416311, 0.707256, 0.114994)
+bones/30/scale = Vector3(1, 1, 1)
+bones/31/rotation = Quaternion(0.696299, -0.0416312, 0.707256, -0.114994)
+bones/31/scale = Vector3(1, 1, 1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.41288, 0)
+shape = SubResource("BoxShape3D_6s03r")
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("2_f6d74")
+initial_state = NodePath("Idle")
+
+[node name="player_state" type="Node" parent="StateMachine"]
+script = ExtResource("1_iycbu")
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("4_0gwpv")
+
+[node name="Falling" type="Node" parent="StateMachine"]
+script = ExtResource("5_bpj0j")
+
+[node name="Jumping" type="Node" parent="StateMachine"]
+script = ExtResource("5_r84gt")
+
+[node name="Doublejump" type="Node" parent="StateMachine"]
+script = ExtResource("7_b6dxe")
+
+[node name="Walking" type="Node" parent="StateMachine"]
+script = ExtResource("8_dve2b")
+
+[node name="Running" type="Node" parent="StateMachine"]
+script = ExtResource("9_dc68q")
+
+[node name="Walljump" type="Node" parent="StateMachine"]
+script = ExtResource("10_fk0ka")
+
+[node name="JumpQueue" type="Timer" parent="StateMachine"]
+wait_time = 0.3
+one_shot = true
+
+[node name="Dead" type="Node" parent="StateMachine"]
+script = ExtResource("12_nldtq")
+
+[node name="DeathDust" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+material_override = SubResource("StandardMaterial3D_o7eqt")
+emitting = false
+amount = 160
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_5swcc")
+draw_pass_1 = SubResource("SphereMesh_xre2t")
+
+[connection signal="timeout" from="StateMachine/JumpQueue" to="StateMachine/Falling" method="_on_jump_queue_timeout"]
+[connection signal="timeout" from="StateMachine/JumpQueue" to="StateMachine/Jumping" method="_on_jump_queue_timeout"]
+[connection signal="timeout" from="StateMachine/JumpQueue" to="StateMachine/Walljump" method="_on_jump_queue_timeout"]
+
+[editable path="PlayerPlaceholder"]

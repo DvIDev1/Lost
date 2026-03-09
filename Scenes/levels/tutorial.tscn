@@ -1,0 +1,1116 @@
+[gd_scene load_steps=64 format=3 uid="uid://bhe0wck4msta1"]
+
+[ext_resource type="Script" path="res://Scripts/System/level.gd" id="1_f7527"]
+[ext_resource type="PackedScene" uid="uid://bqlk38pxrmvnk" path="res://Scenes/Gameplay/Player/player.tscn" id="1_sptyk"]
+[ext_resource type="PackedScene" uid="uid://cbu4by1qg22ab" path="res://Scenes/Gameplay/Camera.tscn" id="2_ihd5c"]
+[ext_resource type="PackedScene" uid="uid://dwerqttsnswmx" path="res://Scenes/Gameplay/Objects/movable_platform.tscn" id="4_14jfo"]
+[ext_resource type="PackedScene" uid="uid://vd0x2jqayagh" path="res://Scenes/Gameplay/Objects/star.tscn" id="4_t5q64"]
+[ext_resource type="PackedScene" uid="uid://cu081fjyljs4d" path="res://Scenes/UI/pause_menu.tscn" id="5_3ssnd"]
+[ext_resource type="PackedScene" uid="uid://bfbtyhf0rtm6a" path="res://Scenes/Gameplay/Objects/check_point.tscn" id="6_4cugr"]
+[ext_resource type="PackedScene" uid="uid://bhrbfh6xf2826" path="res://Scenes/Gameplay/Objects/check_point_grafitti.tscn" id="8_2ko60"]
+[ext_resource type="PackedScene" uid="uid://srigikppaktx" path="res://Scenes/Gameplay/Objects/breakable_platform.tscn" id="8_nunl7"]
+[ext_resource type="PackedScene" uid="uid://cf2djpeov2xt1" path="res://Assets/environment/housestuff/more platforms/a_movingp.glb" id="9_61l4e"]
+[ext_resource type="Material" uid="uid://dg2w7eegtilqd" path="res://Assets/Shader/outlines.tres" id="10_2k1vo"]
+[ext_resource type="Texture2D" uid="uid://8k8bg704de52" path="res://Assets/environment/housestuff/more platforms/dropb_l1.png" id="10_qw4ox"]
+[ext_resource type="PackedScene" uid="uid://cn0rtnspelxof" path="res://Scenes/Gameplay/Objects/pathway/footsteps_left.tscn" id="11_rswat"]
+[ext_resource type="PackedScene" uid="uid://bvtyeyxdrkwx1" path="res://Scenes/Gameplay/Objects/footsteps.tscn" id="12_xs8e6"]
+[ext_resource type="PackedScene" uid="uid://dij3clehp2ow8" path="res://Scenes/Gameplay/Objects/pathway/edge.tscn" id="13_d5ohv"]
+[ext_resource type="PackedScene" uid="uid://nq0p4ttubdvi" path="res://Scenes/Gameplay/Objects/pathway/arrow.tscn" id="14_ojnul"]
+[ext_resource type="Texture2D" uid="uid://w5v62gqm2hwl" path="res://Assets/textures/grafitti/end_decal_2.png" id="15_pdg44"]
+[ext_resource type="Texture2D" uid="uid://b1hrhl17ek0pt" path="res://Assets/textures/grafitti/start_decal.png" id="16_kjonv"]
+[ext_resource type="PackedScene" path="res://Scenes/Gameplay/Objects/pathway/edge_two.tscn" id="17_egxey"]
+[ext_resource type="Texture2D" uid="uid://b0i7dgumf4glr" path="res://Assets/textures/grafitti/start_decal_mask.png" id="17_k4qi7"]
+[ext_resource type="Texture2D" uid="uid://dn7mtd30wvsis" path="res://Assets/textures/grafitti/meow.png" id="18_ghnm4"]
+[ext_resource type="Texture2D" uid="uid://by1fns37oxlt8" path="res://Assets/textures/grafitti/down.png" id="19_3b7lq"]
+[ext_resource type="Texture2D" uid="uid://dxpt3wkhlneng" path="res://Assets/textures/grafitti/tags/tortoise_endboss.png" id="20_qemqt"]
+[ext_resource type="Texture2D" uid="uid://ccfjqypb1npcy" path="res://Assets/textures/grafitti/tag_mal.png" id="21_s76c2"]
+[ext_resource type="Texture2D" uid="uid://ba8jpu03xpx4c" path="res://Assets/textures/grafitti/watching.png" id="22_y2bsm"]
+[ext_resource type="Texture2D" uid="uid://ed1xp1bh8w8l" path="res://Assets/textures/grafitti/pain_grafitti.png" id="23_ybtho"]
+[ext_resource type="Texture2D" uid="uid://cobwimk1scgai" path="res://Assets/textures/grafitti/tags/justin.png" id="24_0dc7a"]
+[ext_resource type="Texture2D" uid="uid://c5va168ntuj8l" path="res://Assets/textures/grafitti/tags/Thies.png" id="24_qbqb5"]
+[ext_resource type="Texture2D" uid="uid://wlht3pug2ibm" path="res://Assets/textures/grafitti/tags/Marleen.png" id="26_8m8dt"]
+[ext_resource type="Texture2D" uid="uid://br5jl4f8arxdi" path="res://Assets/textures/grafitti/tags/Kanefer.png" id="27_ehgxk"]
+[ext_resource type="Texture2D" uid="uid://clo16leshian" path="res://Assets/textures/grafitti/tags/Simon.png" id="28_wbi8y"]
+[ext_resource type="Texture2D" uid="uid://bifgqp0smjeet" path="res://Assets/textures/grafitti/tags/paula.png" id="29_8c5r2"]
+[ext_resource type="Texture2D" uid="uid://bxfrv477smp6m" path="res://Assets/textures/grafitti/tags/Eddie.png" id="29_s4ovr"]
+[ext_resource type="Texture2D" uid="uid://83psjdisdn62" path="res://Assets/textures/grafitti/tags/jana.png" id="31_oo2sx"]
+[ext_resource type="Texture2D" uid="uid://c2n0fng65lwde" path="res://Assets/textures/grafitti/tags/eyes.png" id="32_6xn0a"]
+[ext_resource type="Texture2D" uid="uid://v841t03uwtix" path="res://Assets/textures/grafitti/tags/tortoise.png" id="33_rnsmt"]
+[ext_resource type="Texture2D" uid="uid://hym7lehgyutk" path="res://Assets/textures/grafitti/tags/flower.png" id="33_vy87c"]
+[ext_resource type="Texture2D" uid="uid://c10jcvopsq1ft" path="res://Assets/textures/grafitti/tags/herz.png" id="34_u5w0j"]
+[ext_resource type="Texture2D" uid="uid://c564w1r33jljr" path="res://Assets/textures/grafitti/tags/hannah.png" id="36_tifp4"]
+[ext_resource type="Script" path="res://Scripts/Objects/end_zone.gd" id="40_20pom"]
+[ext_resource type="PackedScene" uid="uid://ucawj4thr74" path="res://Scenes/Gameplay/Objects/death_zone.tscn" id="41_y4el1"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rgdca"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tq7lp"]
+albedo_color = Color(1, 0.809754, 0.51232, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_63ww8"]
+albedo_color = Color(1, 0.549394, 0.987732, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2pc25"]
+albedo_color = Color(0, 0.923046, 0.924921, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b2cos"]
+albedo_color = Color(0.890187, 0.386949, 0.275301, 1)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_s1c4q"]
+
+[sub_resource type="Sky" id="Sky_xvkoe"]
+sky_material = SubResource("ProceduralSkyMaterial_s1c4q")
+
+[sub_resource type="Environment" id="Environment_83dj7"]
+background_mode = 2
+sky = SubResource("Sky_xvkoe")
+
+[sub_resource type="Curve3D" id="Curve3D_28vjh"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 253.7, 1, 0, 0, 0, 0, 0, 0, 0, 253.7, 12.037, 0),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="Curve3D_c2er7"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 263, 6.5, 0, 0, 0, 0, 0, 0, 0, 263, 11.687, 0),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="Curve3D_b735h"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 324, 12.5, 0, 0, 0, 0, 0, 0, 0, 337, 12.5, 0),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="Curve3D_2g7f8"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 413, 1, 0, 0, 0, 0, 0, 0, 0, 413, 11.888, 0),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="Curve3D_v54gb"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 444, 13.25, 0, 0, 0, 0, 0, 0, 0, 472, 13.25, 0),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="Curve3D_6jawf"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 648, 1, 0, 0, 0, 0, 0, 0, 0, 648, 8.835, 0),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="Curve3D_1b4ja"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 703, 1, 0, 0, 0, 0, 0, 0, 0, 703, 6.443, 0),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_esy3r"]
+size = Vector3(2.25, 2.75, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aefp3"]
+albedo_texture = ExtResource("10_qw4ox")
+
+[sub_resource type="Curve3D" id="Curve3D_w41r2"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 795.75, 1.2, 0, 0, 0, 0, 0, 0, 0, 795.75, 12.323, 0),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="Curve3D_h6s0h"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 945.5, 1, 0, 0, 0, 0, 0, 0, 0, 945.5, 5.945, 0),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="Curve3D_8h3yh"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 1085, 1.75, 0, 0, 0, 0, 0, 0, 0, 1114, 1.75, 0),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="Curve3D_73hgt"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 1129.5, 1.25, 0, 0, 0, 0, 0, 0, 0, 1129.5, 7.535, 0),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mmcbe"]
+size = Vector3(20.3418, 12.6251, 5.34436)
+
+[node name="Tutorial" type="Node"]
+script = ExtResource("1_f7527")
+
+[node name="Wände Hintergrund" type="Node3D" parent="."]
+visible = false
+
+[node name="Hintergrund Jumping" type="CSGBox3D" parent="Wände Hintergrund"]
+transform = Transform3D(0.175, 0, 0, 0, 13.5, -1.74846e-07, 0, 2.36042e-06, 1, 97.7633, 28.678, -40)
+use_collision = true
+size = Vector3(1406.88, 4.1846, 1)
+material = SubResource("StandardMaterial3D_rgdca")
+
+[node name="Hintergrund Moving Platforms" type="CSGBox3D" parent="Wände Hintergrund"]
+transform = Transform3D(0.175, 0, 0, 0, 13.5, -1.74846e-07, 0, 2.36042e-06, 1, 357.309, 28.678, -40)
+use_collision = true
+size = Vector3(1366.19, 4.1846, 1)
+material = SubResource("StandardMaterial3D_tq7lp")
+
+[node name="Hintergrund Double Jump" type="CSGBox3D" parent="Wände Hintergrund"]
+transform = Transform3D(0.175, 0, 0, 0, 13.5, -1.74846e-07, 0, 2.36042e-06, 1, 619.482, 28.678, -40)
+use_collision = true
+size = Vector3(1502.04, 4.1846, 1)
+material = SubResource("StandardMaterial3D_63ww8")
+
+[node name="Hintergrund Walljump" type="CSGBox3D" parent="Wände Hintergrund"]
+transform = Transform3D(0.175, 0, 0, 0, 13.5, -1.74846e-07, 0, 2.36042e-06, 1, 873.181, 28.678, -40)
+use_collision = true
+size = Vector3(1309.18, 4.1846, 1)
+material = SubResource("StandardMaterial3D_2pc25")
+
+[node name="Hintergrund Fragile Platforms" type="CSGBox3D" parent="Wände Hintergrund"]
+transform = Transform3D(0.175, 0, 0, 0, 13.5, -1.74846e-07, 0, 2.36042e-06, 1, 1111.25, 28.678, -40)
+use_collision = true
+size = Vector3(1339.57, 4.1846, 1)
+material = SubResource("StandardMaterial3D_b2cos")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_83dj7")
+
+[node name="Boden" type="CSGBox3D" parent="."]
+transform = Transform3D(3.30321, 0, 0, 0, 1, -1.48143e-05, 0, 1.74846e-07, 84.7278, 194.821, 0, 0)
+visible = false
+use_collision = true
+size = Vector3(138.235, 1, 0.0609741)
+
+[node name="Boden2" type="CSGBox3D" parent="."]
+transform = Transform3D(3.30321, 0, 0, 0, 1, -1.48143e-05, 0, 1.74846e-07, 84.7278, 491.567, -12, 0)
+visible = false
+use_collision = true
+size = Vector3(52.3556, 1, 0.0609741)
+
+[node name="Boden3" type="CSGBox3D" parent="."]
+transform = Transform3D(3.30321, 0, 0, 0, 1, -1.48143e-05, 0, 1.74846e-07, 84.7278, 764.787, 0, 0)
+visible = false
+use_collision = true
+size = Vector3(132.713, 1, 0.0609741)
+
+[node name="Boden4" type="CSGBox3D" parent="."]
+transform = Transform3D(3.30321, 0, 0, 0, 1, -1.48143e-05, 0, 1.74846e-07, 84.7278, 1017.26, -97.3422, 0)
+visible = false
+use_collision = true
+size = Vector3(28.1041, 1, 0.0609741)
+
+[node name="Boden5" type="CSGBox3D" parent="."]
+transform = Transform3D(3.30321, 0, 0, 0, 1, -1.48143e-05, 0, 1.74846e-07, 84.7278, 1185.56, 0, 0)
+visible = false
+use_collision = true
+size = Vector3(72.0109, 1, 0.0609741)
+
+[node name="Player" parent="." instance=ExtResource("1_sptyk")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -8.48853, 17.9624, 0)
+jump_height = 5
+Aerial_Acceleration = 0.02
+BONUS_GRAVITY = 3.0
+
+[node name="CameraMan" parent="." node_paths=PackedStringArray("FocusedCharacter") instance=ExtResource("2_ihd5c")]
+transform = Transform3D(1, 0, 0, 0, 0.990268, 0.139173, 0, -0.139173, 0.990268, -7.85864, 23.0434, 26.5)
+FocusedCharacter = NodePath("../Player")
+yOffset = Vector3(0, 9, 0)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="PauseMenu" parent="CanvasLayer" instance=ExtResource("5_3ssnd")]
+
+[node name="Part 1 Jump" type="Node3D" parent="."]
+visible = false
+
+[node name="Platform3" type="CSGBox3D" parent="Part 1 Jump"]
+transform = Transform3D(0.175, 0, 0, 0, 13.5, -1.74846e-07, 0, 2.36042e-06, 1, 6.75, 9, 0)
+use_collision = true
+size = Vector3(290.215, 1.26935, 1)
+
+[node name="Platform4" type="CSGBox3D" parent="Part 1 Jump"]
+transform = Transform3D(0.15, 0, 0, 0, 13, -1.74846e-07, 0, 2.273e-06, 1, -24.4751, 16.5, 0)
+use_collision = true
+size = Vector3(95, 2.45343, 1)
+
+[node name="Platform2" type="CSGBox3D" parent="Part 1 Jump"]
+transform = Transform3D(0.096, 0, 0, 0, 5.497, -1.74847e-07, 0, 9.61132e-07, 1, 66.5, 4.25, 0)
+use_collision = true
+size = Vector3(97.3362, 1.34194, 1)
+
+[node name="Placeholder movable 7" type="CSGBox3D" parent="Part 1 Jump"]
+transform = Transform3D(0.065, 0, 0, 0, 1, -1.74845e-07, 0, 1.74845e-07, 1, 46.5, 13, 0)
+use_collision = true
+size = Vector3(109.458, 1.08948, 1)
+
+[node name="Placeholder movable 1" type="CSGBox3D" parent="Part 1 Jump"]
+transform = Transform3D(0.05, 0, 0, 0, 2.15, -1.74846e-07, 0, 3.75918e-07, 1, 60.1, 2.5, 0)
+use_collision = true
+size = Vector3(87.2686, 1.92841, 1)
+
+[node name="Platform8" type="CSGBox3D" parent="Part 1 Jump"]
+transform = Transform3D(0.1, 0, 0, 0, 6, -1.74847e-07, 0, 1.04908e-06, 1, 87, 3.75, 0)
+use_collision = true
+size = Vector3(75.1377, 1.11197, 1)
+
+[node name="Placeholder movable 4" type="CSGBox3D" parent="Part 1 Jump"]
+transform = Transform3D(0.065, 0, 0, 0, 1.035, -1.74845e-07, 0, 1.80965e-07, 1, 104, 7.97184, 8.24997e-08)
+use_collision = true
+size = Vector3(75.8798, 0.177704, 1)
+
+[node name="Placeholder movable 6" type="CSGBox3D" parent="Part 1 Jump"]
+transform = Transform3D(0.065, 0, 0, 0, 1.035, -1.74845e-07, 0, 1.80965e-07, 1, 120, 7.97563, 8.31624e-08)
+use_collision = true
+size = Vector3(75.8798, 0.17038, 1)
+
+[node name="Placeholder movable 5" type="CSGBox3D" parent="Part 1 Jump"]
+transform = Transform3D(0.05, 0, 0, 0, 3.5, -1.74846e-07, 0, 6.1196e-07, 1, 73, 2.25, 0)
+use_collision = true
+size = Vector3(71.8965, 1.05511, 1)
+
+[node name="Placeholder movable 8" type="CSGBox3D" parent="Part 1 Jump"]
+transform = Transform3D(0.05, 0, 0, 0, 3.5, -1.74846e-07, 0, 6.1196e-07, 1, 92.435, 2.25, 0)
+use_collision = true
+size = Vector3(71.8965, 1.05511, 1)
+
+[node name="Platform7" type="CSGBox3D" parent="Part 1 Jump"]
+transform = Transform3D(0.1, 0, 0, 0, 5.5, -1.74846e-07, 0, 9.61651e-07, 1, 168, 3.5, 0)
+use_collision = true
+size = Vector3(50, 1.08948, 1)
+
+[node name="Platform9" type="CSGBox3D" parent="Part 1 Jump"]
+transform = Transform3D(0.1, 0, 0, 0, 4, -1.74846e-07, 0, 6.99382e-07, 1, 187.817, 2.5, 0)
+use_collision = true
+size = Vector3(50, 1.08948, 1)
+
+[node name="Platform6" type="CSGBox3D" parent="Part 1 Jump"]
+transform = Transform3D(0.1, 0, 0, 0, 5.5, -1.74846e-07, 0, 9.61652e-07, 1, 136, 3.5, 0)
+use_collision = true
+size = Vector3(50, 1.08948, 1)
+
+[node name="Platform10" type="CSGBox3D" parent="Part 1 Jump"]
+transform = Transform3D(0.25, 0, 0, 0, 8, -1.74845e-07, 0, 1.39876e-06, 1, 176.5, 4.5, 0)
+use_collision = true
+size = Vector3(50, 1.08948, 1)
+
+[node name="Placeholder movable 2" type="CSGBox3D" parent="Part 1 Jump"]
+transform = Transform3D(0.15, 0, 0, 0, 1, -1.74845e-07, 0, 1.74845e-07, 1, 153.328, 7.91838, 7.31519e-08)
+use_collision = true
+size = Vector3(75.8798, 0.252717, 1)
+
+[node name="Placeholder movable 3" type="CSGBox3D" parent="Part 1 Jump"]
+transform = Transform3D(0.05, 0, 0, 0, 2.5, -1.74846e-07, 0, 4.37115e-07, 1, 164, 1.75, 0)
+use_collision = true
+size = Vector3(75.8798, 1.50079, 1)
+
+[node name="Moving Part 1" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.2096, 0, 0)
+visible = false
+
+[node name="Platform9" type="CSGBox3D" parent="Moving Part 1"]
+transform = Transform3D(0.1, 0, 0, 0, 12, -1.74846e-07, 0, 2.09815e-06, 1, 196.3, 6, 0)
+use_collision = true
+size = Vector3(50, 1.08948, 1)
+
+[node name="moving placeholder3" type="CSGBox3D" parent="Moving Part 1"]
+transform = Transform3D(0.0304653, 0, 0, 0, 25, -1.74846e-07, 0, 4.37115e-06, 1, 283, 14.5, 0)
+use_collision = true
+size = Vector3(143.663, 0.215874, 1)
+
+[node name="Platform17" type="CSGBox3D" parent="Moving Part 1"]
+transform = Transform3D(0.17, 0, 0, 0, 38.5, -1.74846e-07, 0, 6.73156e-06, 1, 289.5, 15.5, 0)
+use_collision = true
+size = Vector3(50, 0.195283, 1)
+
+[node name="Platform13" type="CSGBox3D" parent="Moving Part 1"]
+transform = Transform3D(0.172223, 0, 0, 0, 24.6953, -2.03256e-07, 0, 4.31786e-06, 1.16249, 202.75, 3.12, 0)
+use_collision = true
+size = Vector3(45.0975, 0.195283, 1)
+
+[node name="Platform16" type="CSGBox3D" parent="Moving Part 1"]
+transform = Transform3D(0.34, 0, 0, 0, 57, -1.74846e-07, 0, 9.96621e-06, 1, 276, 6, 0)
+use_collision = true
+size = Vector3(104.119, 0.195283, 1)
+
+[node name="Platform14" type="CSGBox3D" parent="Moving Part 1"]
+transform = Transform3D(0.152928, 0, 0, 0, 15.1983, -2.20345e-07, 0, 2.65735e-06, 1.26022, 210.395, 2.08292, -0.193067)
+use_collision = true
+size = Vector3(50, 0.195283, 1)
+
+[node name="moving placeholder2" type="CSGBox3D" parent="Moving Part 1"]
+transform = Transform3D(0.101228, 0, 0, 0, 9.35437, -2.20345e-07, 0, 1.63557e-06, 1.26022, 216.812, 1.479, -0.193067)
+use_collision = true
+size = Vector3(50, 0.195283, 1)
+
+[node name="Platform10" type="CSGBox3D" parent="Moving Part 1"]
+transform = Transform3D(0.254758, 0, 0, 0, 7.87456, -2.20345e-07, 0, 1.37683e-06, 1.26022, 218.315, 10.6393, -0.193067)
+use_collision = true
+size = Vector3(51.4124, 0.195283, 1)
+
+[node name="Platform11" type="CSGBox3D" parent="Moving Part 1"]
+transform = Transform3D(0.254758, 0, 0, 0, 7.87456, -2.20345e-07, 0, 1.37683e-06, 1.26022, 242.392, 10.6393, -0.193067)
+use_collision = true
+size = Vector3(50, 0.195283, 1)
+
+[node name="Platform18" type="CSGBox3D" parent="Moving Part 1"]
+transform = Transform3D(0.1, 0, 0, 0, 5.25, -1.74846e-07, 0, 9.17941e-07, 1, 310, 15.5, 0)
+use_collision = true
+size = Vector3(50, 0.195283, 1)
+
+[node name="Platform19" type="CSGBox3D" parent="Moving Part 1"]
+transform = Transform3D(0.1, 0, 0, 0, 5.25, -1.74846e-07, 0, 9.17941e-07, 1, 330, 7.98737, 6.77295e-08)
+use_collision = true
+size = Vector3(50, 0.0477147, 1)
+
+[node name="Platform20" type="CSGBox3D" parent="Moving Part 1"]
+transform = Transform3D(0.15, 0, 0, 0, 62, -1.74846e-07, 0, 1.08404e-05, 1, 357, 6.5, 0)
+use_collision = true
+size = Vector3(50, 0.189927, 1)
+
+[node name="Platform22" type="CSGBox3D" parent="Moving Part 1"]
+transform = Transform3D(0.215, 0, 0, 0, 5, -1.74846e-07, 0, 8.74229e-07, 1, 378, 12, 0)
+use_collision = true
+size = Vector3(50, 0.195283, 1)
+
+[node name="Platform21" type="CSGBox3D" parent="Moving Part 1"]
+transform = Transform3D(0.215, 0, 0, 0, 5, -1.74846e-07, 0, 8.74229e-07, 1, 414, 12, 0)
+use_collision = true
+size = Vector3(50, 0.195283, 1)
+
+[node name="Movable Platform" parent="." node_paths=PackedStringArray("path") instance=ExtResource("4_14jfo")]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 253.7, 1, 0)
+path = NodePath("../Path3D")
+
+[node name="Path3D" type="Path3D" parent="."]
+curve = SubResource("Curve3D_28vjh")
+
+[node name="Movable Platform2" parent="." node_paths=PackedStringArray("path") instance=ExtResource("4_14jfo")]
+transform = Transform3D(-7.43094e-08, -0.7, 0, 1.7, -3.0598e-08, 0, 0, 0, 1, 263, 6.5, 0)
+path = NodePath("../Path3D2")
+
+[node name="Path3D2" type="Path3D" parent="."]
+curve = SubResource("Curve3D_c2er7")
+
+[node name="Movable Platform3" parent="." node_paths=PackedStringArray("path") instance=ExtResource("4_14jfo")]
+transform = Transform3D(-8.74228e-08, -0.8, 0, 2, -3.49691e-08, 0, 0, 0, 1, 324, 12.5, 0)
+path = NodePath("../Path3D3")
+
+[node name="Path3D3" type="Path3D" parent="."]
+curve = SubResource("Curve3D_b735h")
+
+[node name="Movable Platform4" parent="." node_paths=PackedStringArray("path") instance=ExtResource("4_14jfo")]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 413, 1, 0)
+path = NodePath("../Path3D4")
+
+[node name="Path3D4" type="Path3D" parent="."]
+curve = SubResource("Curve3D_2g7f8")
+
+[node name="Movable Platform5" parent="." node_paths=PackedStringArray("path") instance=ExtResource("4_14jfo")]
+transform = Transform3D(-6.55671e-08, -0.75, 0, 1.5, -3.27835e-08, 0, 0, 0, 1, 444, 13.25, 0)
+path = NodePath("../Path3D5")
+
+[node name="Path3D5" type="Path3D" parent="."]
+visible = false
+curve = SubResource("Curve3D_v54gb")
+
+[node name="Star" parent="." instance=ExtResource("4_t5q64")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 493.5, 14.5, 0)
+
+[node name="Double Jump 1" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60.0965, 0, 0)
+visible = false
+
+[node name="Platform23" type="CSGBox3D" parent="Double Jump 1"]
+transform = Transform3D(0.215, 0, 0, 0, 5, -1.74846e-07, 0, 8.74229e-07, 1, 451.586, 12, 0)
+use_collision = true
+size = Vector3(50, 0.195283, 1)
+
+[node name="Platform24" type="CSGBox3D" parent="Double Jump 1"]
+transform = Transform3D(0.215, 0, 0, 0, 5, -1.74846e-07, 0, 8.74229e-07, 1, 472.124, 12, 0)
+use_collision = true
+size = Vector3(50, 0.195283, 1)
+
+[node name="Platform25" type="CSGBox3D" parent="Double Jump 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 489.5, 6.75, 0)
+use_collision = true
+size = Vector3(50, 1.13915, 0.968273)
+
+[node name="Platform26" type="CSGBox3D" parent="Double Jump 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 526.678, 3.66367, -5.39633e-07)
+use_collision = true
+size = Vector3(61.834, 0.578001, 0.968273)
+
+[node name="Platform29" type="CSGBox3D" parent="Double Jump 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 580.696, 4.90943, -3.21816e-07)
+use_collision = true
+size = Vector3(61.834, 0.804503, 0.968273)
+
+[node name="Platform30" type="CSGBox3D" parent="Double Jump 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 573.705, 3.58118, -5.54055e-07)
+use_collision = true
+size = Vector3(29.836, 0.563003, 0.968273)
+
+[node name="Platform27" type="CSGBox3D" parent="Double Jump 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 519.5, 2.5, 0)
+use_collision = true
+size = Vector3(33.7825, 0.369903, 0.968273)
+
+[node name="Platform28" type="CSGBox3D" parent="Double Jump 1"]
+transform = Transform3D(0.2, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 513.3, 1.5, 0)
+use_collision = true
+size = Vector3(35.6609, 0.199112, 0.968273)
+
+[node name="Star2" parent="." instance=ExtResource("4_t5q64")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 627.5, 5, 0)
+
+[node name="CheckPoint" parent="." instance=ExtResource("6_4cugr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 550, 17, 0)
+
+[node name="CheckPointGrafitti" parent="CheckPoint" instance=ExtResource("8_2ko60")]
+transform = Transform3D(8.62766, 0, 0, 0, 8.62766, 0, 0, 0, 8.62766, -7.28058, 2.35614, 0.0284383)
+
+[node name="Double Jump 2" type="Node3D" parent="."]
+visible = false
+
+[node name="Platform31" type="CSGBox3D" parent="Double Jump 2"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 672, 8.95572, 7.96803e-08)
+use_collision = true
+size = Vector3(60.1963, 0.0237131, 0.968273)
+
+[node name="Platform32" type="CSGBox3D" parent="Double Jump 2"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 688.873, 10.0895, 1.90494e-07)
+use_collision = true
+size = Vector3(34.6406, 0.0252387, 0.968273)
+
+[node name="Platform33" type="CSGBox3D" parent="Double Jump 2"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 692.718, 4.50831, -5.88825e-07)
+use_collision = true
+size = Vector3(9.88649, 0.730206, 0.968273)
+
+[node name="Platform34" type="CSGBox3D" parent="Double Jump 2"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 697.373, 3.75, 0)
+use_collision = true
+size = Vector3(52.8785, 0.580534, 0.968273)
+
+[node name="Platform35" type="CSGBox3D" parent="Double Jump 2"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 741.464, 5.05667, 2.28466e-07)
+use_collision = true
+size = Vector3(60.9622, 0.818111, 0.968273)
+
+[node name="Star3" parent="." instance=ExtResource("4_t5q64")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 659, 10, 0)
+
+[node name="Movable Platform8" parent="." node_paths=PackedStringArray("path") instance=ExtResource("4_14jfo")]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 648, 1, 0)
+path = NodePath("../Path3D8")
+
+[node name="Path3D8" type="Path3D" parent="."]
+curve = SubResource("Curve3D_6jawf")
+
+[node name="Movable Platform9" parent="." node_paths=PackedStringArray("path") instance=ExtResource("4_14jfo")]
+transform = Transform3D(-4.37114e-08, -0.75, 0, 1, -3.27835e-08, 0, 0, 0, 1, 703, 1, 0)
+path = NodePath("../Path3D9")
+
+[node name="Path3D9" type="Path3D" parent="."]
+curve = SubResource("Curve3D_1b4ja")
+
+[node name="Star4" parent="." instance=ExtResource("4_t5q64")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 713.5, 8.75, 0)
+
+[node name="Star5" parent="." instance=ExtResource("4_t5q64")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 726.111, 11.0023, 0)
+
+[node name="WallJump 1" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 723, 10, 0)
+visible = false
+
+[node name="Platform36" type="CSGBox3D" parent="WallJump 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 54.0248, 4.25, 0)
+use_collision = true
+size = Vector3(5.28194, 1.3673, 0.968273)
+
+[node name="Platform37" type="CSGBox3D" parent="WallJump 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 65.5, -3.24103, -2.16989e-07)
+use_collision = true
+size = Vector3(72.2801, 1.14166, 0.968273)
+
+[node name="Platform38" type="CSGBox3D" parent="WallJump 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 87, 1.46669, 8.15992e-08)
+use_collision = true
+size = Vector3(53.7211, 0.0733787, 0.968273)
+
+[node name="Platform39" type="CSGBox3D" parent="WallJump 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 131, -5, 0)
+use_collision = true
+size = Vector3(364.401, 0.778255, 0.968273)
+
+[node name="Platform40" type="CSGBox3D" parent="WallJump 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 118.5, 29.945, 9.5203e-07)
+use_collision = true
+size = Vector3(153.12, 4.24243, 0.968273)
+
+[node name="Platform41" type="CSGBox3D" parent="WallJump 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 147, 8.25, 0)
+use_collision = true
+size = Vector3(146.46, 1.66501, 0.968273)
+
+[node name="Platform43" type="CSGBox3D" parent="WallJump 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 141.285, 39.5467, 9.69824e-07)
+use_collision = true
+size = Vector3(151.855, 2.51274, 0.968273)
+
+[node name="Platform44" type="CSGBox3D" parent="WallJump 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 184, 12.5, 0)
+use_collision = true
+size = Vector3(342.473, 3.97186, 0.968273)
+
+[node name="Platform45" type="CSGBox3D" parent="WallJump 1"]
+transform = Transform3D(0.120381, 0, 0, 0, 7.76982, -1.74846e-07, 0, 1.35852e-06, 1, 225, 28, 0)
+use_collision = true
+size = Vector3(53.6713, 0.229232, 0.968273)
+
+[node name="Platform48" type="CSGBox3D" parent="WallJump 1"]
+transform = Transform3D(0.120381, 0, 0, 0, 7.76982, -1.74846e-07, 0, 1.35852e-06, 1, 225, 12, 0)
+use_collision = true
+size = Vector3(53.6713, 0.229232, 0.968273)
+
+[node name="Platform47" type="CSGBox3D" parent="WallJump 1"]
+transform = Transform3D(0.120381, 0, 0, 0, 7.76982, -1.74846e-07, 0, 1.35852e-06, 1, 246.45, 20, 0)
+use_collision = true
+size = Vector3(61.1433, 0.229232, 0.968273)
+
+[node name="Platform49" type="CSGBox3D" parent="WallJump 1"]
+transform = Transform3D(0.120381, 0, 0, 0, 7.76982, -1.74846e-07, 0, 1.35852e-06, 1, 246.392, 4, 0)
+use_collision = true
+size = Vector3(60.1834, 0.229232, 0.968273)
+
+[node name="Platform52" type="CSGBox3D" parent="WallJump 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 228, -6.5, 0)
+use_collision = true
+size = Vector3(57.9103, 0.538021, 0.968273)
+
+[node name="Platform46" type="CSGBox3D" parent="WallJump 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 251.561, 20.028, 2.67162e-07)
+use_collision = true
+size = Vector3(13.6621, 3.96532, 0.968273)
+
+[node name="Platform50" type="CSGBox3D" parent="WallJump 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 260, 6.29736, -8.65947e-07)
+use_collision = true
+size = Vector3(27.6608, 2.88315, 0.968273)
+
+[node name="Platform51" type="CSGBox3D" parent="WallJump 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 265.934, 20.894, 0)
+use_collision = true
+size = Vector3(53.6713, 0.229232, 0.968273)
+
+[node name="Fragile 1" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 725.477, 13.6984, 0)
+visible = false
+
+[node name="Platform53" type="CSGBox3D" parent="Fragile 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 336.5, 2.5, 0)
+use_collision = true
+size = Vector3(136.001, 2.88315, 0.968273)
+
+[node name="Platform54" type="CSGBox3D" parent="Fragile 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 366.381, 13.6047, 1.05733e-07)
+use_collision = true
+size = Vector3(161.127, 3.37362, 0.968273)
+
+[node name="Platform55" type="CSGBox3D" parent="Fragile 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 398.073, -9.28594, -2.69044e-06)
+use_collision = true
+size = Vector3(56.1729, 0.685833, 0.968273)
+
+[node name="Platform57" type="CSGBox3D" parent="Fragile 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 450, -10, 0)
+use_collision = true
+size = Vector3(50.7491, 0.54067, 0.968273)
+
+[node name="Platform60" type="CSGBox3D" parent="Fragile 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 455.511, -11.6399, -2.86732e-07)
+use_collision = true
+size = Vector3(20.9893, 0.242503, 0.968273)
+
+[node name="Platform58" type="CSGBox3D" parent="Fragile 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 494, -10, 0)
+use_collision = true
+size = Vector3(50.7491, 0.54067, 0.968273)
+
+[node name="Platform61" type="CSGBox3D" parent="Fragile 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 538.664, 1.2783, 2.43489e-07)
+use_collision = true
+size = Vector3(161.271, 1.19822, 0.968273)
+
+[node name="Platform62" type="CSGBox3D" parent="Fragile 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 546.801, -9.32082, -1.97881e-07)
+use_collision = true
+size = Vector3(52.7665, 0.739245, 0.968273)
+
+[node name="Platform59" type="CSGBox3D" parent="Fragile 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 482.5, 5.06875, 1.74802e-07)
+use_collision = true
+size = Vector3(11.053, 1.20675, 0.968273)
+
+[node name="Platform56" type="CSGBox3D" parent="Fragile 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 391.924, -10.6116, -2.89993e-06)
+use_collision = true
+size = Vector3(26.113, 0.45, 0.968)
+
+[node name="Falling Box" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1206.09, 13.4702, -1.11286e-06)
+collision_layer = 3
+collision_mask = 3
+axis_lock_linear_z = true
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+gravity_scale = 5.0
+
+[node name="Platform60" type="CSGBox3D" parent="Falling Box"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 0, 0, 0)
+visible = false
+use_collision = true
+size = Vector3(15, 0.25, 1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Falling Box"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013916, 0.000907898, 0)
+shape = SubResource("BoxShape3D_esy3r")
+
+[node name="a_movingp" parent="Falling Box" instance=ExtResource("9_61l4e")]
+transform = Transform3D(1.8, 0, 0, 0, 2.4, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="moving" parent="Falling Box/a_movingp" index="0"]
+transform = Transform3D(-4.37114e-08, 0, -0.6, 0, 1.25273, 0, 1, 0, -2.62268e-08, -0.0119019, 0.286879, 0)
+material_overlay = ExtResource("10_2k1vo")
+surface_material_override/0 = SubResource("StandardMaterial3D_aefp3")
+
+[node name="Movable Platform10" parent="." node_paths=PackedStringArray("path") instance=ExtResource("4_14jfo")]
+transform = Transform3D(-6.25116e-08, -0.726099, 0, 1.4301, -3.17388e-08, 0, 0, 0, 1, 795.75, 1.2, 0)
+path = NodePath("../Path3D10")
+
+[node name="Path3D10" type="Path3D" parent="."]
+curve = SubResource("Curve3D_w41r2")
+
+[node name="CheckPoint2" parent="." instance=ExtResource("6_4cugr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 987, 35, 0)
+
+[node name="CheckPointGrafitti" parent="CheckPoint2" instance=ExtResource("8_2ko60")]
+transform = Transform3D(6.03803, 0, 0, 0, 6.03803, 0, 0, 0, 6.03803, 4.31201, 2.08861, -0.41957)
+
+[node name="CheckPoint3" parent="." instance=ExtResource("6_4cugr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 790, 16.7379, 0)
+
+[node name="CheckPointGrafitti" parent="CheckPoint3" instance=ExtResource("8_2ko60")]
+transform = Transform3D(5.76608, 0, 0, 0, 5.76608, 0, 0, 0, 5.76608, 1.30573, 1.43295, -0.708696)
+
+[node name="CheckPoint5" parent="." instance=ExtResource("6_4cugr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 915, 47, 0)
+
+[node name="CheckPointGrafitti" parent="CheckPoint5" instance=ExtResource("8_2ko60")]
+transform = Transform3D(6.53274, 0, 0, 0, 6.53274, 0, 0, 0, 6.53274, 12.3738, 3.05231, -6.25748)
+
+[node name="Movable Platform11" parent="." node_paths=PackedStringArray("path") instance=ExtResource("4_14jfo")]
+transform = Transform3D(-4.58532e-08, -0.5, 0, 1.049, -2.18557e-08, 0, 0, 0, 0.917, 945.5, 1, 0)
+path = NodePath("../Path3D11")
+
+[node name="Path3D11" type="Path3D" parent="."]
+curve = SubResource("Curve3D_h6s0h")
+
+[node name="Breakable Platform" parent="." instance=ExtResource("8_nunl7")]
+transform = Transform3D(1.91771, 0, 0, 0, 1, 0, 0, 0, 1, 1007, 32, 0)
+
+[node name="Breakable Platform2" parent="." instance=ExtResource("8_nunl7")]
+transform = Transform3D(1.91771, 0, 0, 0, 1, 0, 0, 0, 1, 1037, 32, 0)
+
+[node name="Star6" parent="." instance=ExtResource("4_t5q64")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1024, 34, 0)
+
+[node name="Breakable Platform3" parent="." instance=ExtResource("8_nunl7")]
+transform = Transform3D(1.75, 0, 0, 0, 1, 0, 0, 0, 1, 1076.13, 25, 0)
+
+[node name="Breakable Platform4" parent="." instance=ExtResource("8_nunl7")]
+transform = Transform3D(1.75, 0, 0, 0, 1, 0, 0, 0, 1, 1076.13, 17, 0)
+
+[node name="Breakable Platform5" parent="." instance=ExtResource("8_nunl7")]
+transform = Transform3D(1.75, 0, 0, 0, 1, 0, 0, 0, 1, 1076.17, 8.96091, 0)
+
+[node name="Movable Platform12" parent="." node_paths=PackedStringArray("path") instance=ExtResource("4_14jfo")]
+transform = Transform3D(-1.09278e-07, -0.75, 0, 2.5, -3.27835e-08, 0, 0, 0, 1, 1085, 1.75, 0)
+path = NodePath("../Path3D12")
+
+[node name="Path3D12" type="Path3D" parent="."]
+curve = SubResource("Curve3D_8h3yh")
+
+[node name="Movable Platform13" parent="." node_paths=PackedStringArray("path") instance=ExtResource("4_14jfo")]
+transform = Transform3D(-5.68248e-08, -0.75, 0, 1.3, -3.27835e-08, 0, 0, 0, 1, 1129.5, 1.25, 0)
+path = NodePath("../Path3D13")
+
+[node name="Path3D13" type="Path3D" parent="."]
+curve = SubResource("Curve3D_73hgt")
+
+[node name="Breakable Platform6" parent="." instance=ExtResource("8_nunl7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1142, 8, 0)
+
+[node name="Breakable Platform7" parent="." instance=ExtResource("8_nunl7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1157, 8, 0)
+
+[node name="Breakable Platform8" parent="." instance=ExtResource("8_nunl7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1192, 7.25, 0)
+
+[node name="Breakable Platform9" parent="." instance=ExtResource("8_nunl7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1204.47, 11.2922, 0)
+
+[node name="footsteps" parent="." instance=ExtResource("11_rswat")]
+transform = Transform3D(1.16972, 0, 0, 0, 1.16972, 0, 0, 0, 1.16972, 27.3002, 17.836, 0.563629)
+
+[node name="footsteps3" parent="." instance=ExtResource("11_rswat")]
+transform = Transform3D(1.16972, 0, 0, 0, 1.16972, 0, 0, 0, 1.16972, 24.3354, 17.836, 0.563629)
+
+[node name="footsteps28" parent="." instance=ExtResource("12_xs8e6")]
+transform = Transform3D(1.16972, 0, 0, 0, 1.16972, 0, 0, 0, 1.16972, 25.9395, 17.7147, 1.24815)
+
+[node name="footsteps6" parent="." instance=ExtResource("11_rswat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 174.687, 8.47521, 0.378804)
+
+[node name="footsteps8" parent="." instance=ExtResource("11_rswat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 178.048, 8.47521, 0.378804)
+
+[node name="footsteps12" parent="." instance=ExtResource("11_rswat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 830.371, 9.36259, 0.378804)
+
+[node name="footsteps14" parent="." instance=ExtResource("11_rswat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 833.732, 9.36259, 0.378804)
+
+[node name="footsteps10" parent="." instance=ExtResource("13_d5ohv")]
+transform = Transform3D(1.61832, 0, 0, 0, 1.61832, 0, 0, 0, 1.61832, 171.363, 8.60679, 1.24954)
+
+[node name="footsteps11" parent="." instance=ExtResource("14_ojnul")]
+transform = Transform3D(4.40206, 0, 0, 0, -1.9242e-07, -4.40206, 0, 4.40206, -1.9242e-07, 860.003, 14.0888, 1.93167)
+
+[node name="footsteps17" parent="." instance=ExtResource("14_ojnul")]
+transform = Transform3D(3.50877e-08, 2.94239, 0, 1.28616e-07, -1.53373e-15, -2.94239, -2.94239, 3.50877e-08, -1.28616e-07, 780.473, 8.02586, -1.78527)
+
+[node name="CheckPoint6" parent="." instance=ExtResource("6_4cugr")]
+transform = Transform3D(2.51552, 0, 0, 0, 1, 0, 0, 0, 1, 1078.56, 4.06603, 0)
+
+[node name="CheckPointGrafitti" parent="CheckPoint6" instance=ExtResource("8_2ko60")]
+transform = Transform3D(-9.71929e-08, 0, 2.22352, 0, 5.59331, 0, -5.59331, 0, -2.44491e-07, -2.33817, 1.19496, 0)
+
+[node name="Decal" type="Decal" parent="."]
+transform = Transform3D(8.18568, 0.428528, -9.54809e-09, 0, -2.10265e-07, -2.45197, -0.732137, 4.79117, -1.06753e-07, 1266.44, 4.98589, 12.1801)
+texture_albedo = ExtResource("15_pdg44")
+cull_mask = 1048574
+
+[node name="Decal2" type="Decal" parent="."]
+transform = Transform3D(3.92343, 0, -1.62755, 0, 2.40107, 0, 1.62755, 0, 3.92343, -8.71043, 15.7663, -2.75562)
+texture_albedo = ExtResource("16_kjonv")
+texture_emission = ExtResource("17_k4qi7")
+cull_mask = 1048574
+
+[node name="footsteps19" parent="." instance=ExtResource("14_ojnul")]
+transform = Transform3D(-1.17257e-07, 0.460412, -2.68252, 2.01252e-08, 2.68252, 0.460412, 2.72175, 0, -1.18971e-07, 959.186, 37.746, -1.68636)
+
+[node name="footsteps21" parent="." instance=ExtResource("14_ojnul")]
+transform = Transform3D(4.22626, 0, 0, 0, -1.84736e-07, 4.22626, 0, -4.22626, -1.84736e-07, 1080.16, 39.1031, 0.916011)
+
+[node name="footsteps5" parent="." instance=ExtResource("13_d5ohv")]
+transform = Transform3D(2.58157, 0, 0, 0, 2.58157, 0, 0, 0, 2.58157, 84.2742, 7.46302, 2.11743)
+
+[node name="footsteps20" parent="." instance=ExtResource("13_d5ohv")]
+transform = Transform3D(2.66707, 0, 0, 0, 2.66707, 0, 0, 0, 2.66707, 148.977, 7.78664, 2.27805)
+
+[node name="footsteps18" parent="." instance=ExtResource("13_d5ohv")]
+transform = Transform3D(2.83698, 0, 0, 0, 2.83698, 0, 0, 0, 2.83698, 44.1116, 13.1181, 2.08647)
+
+[node name="footsteps22" parent="." instance=ExtResource("13_d5ohv")]
+transform = Transform3D(2.66713, 0, 0, 0, 2.66713, 0, 0, 0, 2.66713, 275.091, 11.4708, 1.72312)
+
+[node name="footsteps25" parent="." instance=ExtResource("17_egxey")]
+transform = Transform3D(2.05798, 0, 0, 0, 2.05798, 0, 0, 0, 3.08282, 481.439, 12.4882, 1.68764)
+
+[node name="footsteps23" parent="." instance=ExtResource("13_d5ohv")]
+transform = Transform3D(3.29854, 0, 0, 0, 3.29854, 0, 0, 0, 3.29854, 507.958, 12.4272, 1.69595)
+
+[node name="footsteps24" parent="." instance=ExtResource("13_d5ohv")]
+transform = Transform3D(3.96596, 0, 0, 0, 3.96596, 0, 0, 0, 3.96596, 860.898, 27.408, 2.218)
+
+[node name="footsteps26" parent="." instance=ExtResource("13_d5ohv")]
+transform = Transform3D(5.20073e-07, 3.96596, 1.73358e-07, -3.96596, 5.20073e-07, 1.73358e-07, 1.73358e-07, -1.73358e-07, 3.96596, 857.642, 25.7805, 2.27698)
+
+[node name="footsteps27" parent="." instance=ExtResource("13_d5ohv")]
+transform = Transform3D(2.21557, 0, 0, 0, 2.21557, 0, 0, 0, 2.21557, 102.255, 8.32074, 1.59435)
+
+[node name="footsteps29" parent="." instance=ExtResource("12_xs8e6")]
+transform = Transform3D(1.16972, 0, 0, 0, 1.16972, 0, 0, 0, 1.16972, 28.837, 17.7147, 1.11876)
+
+[node name="footsteps2" parent="." instance=ExtResource("12_xs8e6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 828.787, 9.32669, 0.737532)
+
+[node name="footsteps4" parent="." instance=ExtResource("12_xs8e6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 832.015, 9.32669, 0.737532)
+
+[node name="footsteps13" parent="." instance=ExtResource("12_xs8e6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 835.495, 9.32669, 0.737532)
+
+[node name="footsteps15" parent="." instance=ExtResource("14_ojnul")]
+transform = Transform3D(4.58564e-15, 2.4, 1.04907e-07, 1.04907e-07, -1.04907e-07, 2.4, 2.4, 0, -1.04907e-07, 1206.13, 10.2706, -0.861887)
+
+[node name="footsteps16" parent="." instance=ExtResource("13_d5ohv")]
+transform = Transform3D(1.23221, 0, 0, 0, 1.23221, 0, 0, 0, 1.23221, 1216.23, 6.21799, 0.422126)
+
+[node name="footsteps30" parent="." instance=ExtResource("13_d5ohv")]
+transform = Transform3D(-5.38618e-08, 1.23221, 0, -1.23221, -5.38618e-08, 0, 0, 0, 1.23221, 1215.64, 5.90155, 0.422126)
+
+[node name="CheckPoint7" parent="." instance=ExtResource("6_4cugr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 350.989, 21.8115, 0)
+
+[node name="CheckPointGrafitti" parent="CheckPoint7" instance=ExtResource("8_2ko60")]
+transform = Transform3D(7.41747, 0, 2.99685, 0, 8, 0, -2.99685, 0, 7.41747, -7.42627, -2.59735, -11.978)
+
+[node name="footsteps31" parent="." instance=ExtResource("12_xs8e6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 173.07, 8.56305, 0.929976)
+
+[node name="footsteps32" parent="." instance=ExtResource("12_xs8e6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 176.316, 8.56305, 0.929976)
+
+[node name="GrafittiTagsDeko" type="Node3D" parent="."]
+transform = Transform3D(4.21605, 0, 0, 0, -1.84289e-07, -4.21605, 0, 4.21605, -1.84289e-07, 399.504, 18.9368, -25.5339)
+
+[node name="Decal4" type="Decal" parent="GrafittiTagsDeko"]
+transform = Transform3D(1, 0, 0, 0, 1, -7.10543e-15, 0, 7.10543e-15, 1, 0, -0.256656, -0.173507)
+texture_albedo = ExtResource("18_ghnm4")
+
+[node name="Decal3" type="Decal" parent="GrafittiTagsDeko"]
+transform = Transform3D(1.26875, 0, 0, 0, 1.26875, -1.49214e-13, 0, 1.49214e-13, 1.26875, 132.626, 4.5202, -0.215534)
+texture_albedo = ExtResource("19_3b7lq")
+
+[node name="Decal5" type="Decal" parent="GrafittiTagsDeko"]
+transform = Transform3D(0.662151, 0, 0, 0, 0.662151, 1.24345e-14, 0, -1.24345e-14, 0.662151, -2.12241, 0.249549, 0.0160298)
+texture_albedo = ExtResource("20_qemqt")
+
+[node name="Decal6" type="Decal" parent="GrafittiTagsDeko"]
+transform = Transform3D(0.399602, 9.23743e-09, 0.211328, -9.23744e-09, 0.452042, -2.29218e-09, -0.211328, -2.29221e-09, 0.399602, 2.2763, 0, -0.0288262)
+texture_albedo = ExtResource("21_s76c2")
+
+[node name="Decal7" type="Decal" parent="GrafittiTagsDeko"]
+transform = Transform3D(1.60594, 0, 0, 0, 0.939867, -1.06581e-13, 0, 1.63425e-13, 0.847795, 70.3844, 5.27992, 1.00243)
+texture_albedo = ExtResource("22_y2bsm")
+cull_mask = 1048574
+
+[node name="Decal8" type="Decal" parent="GrafittiTagsDeko"]
+transform = Transform3D(-3.96316e-08, -0.572075, 0, 0.906666, -2.50062e-08, -9.23706e-14, 9.23706e-14, -2.11758e-21, 0.906666, -18.3527, 6.66305, 3.30452)
+texture_albedo = ExtResource("23_ybtho")
+
+[node name="Decal9" type="Decal" parent="GrafittiTagsDeko"]
+transform = Transform3D(8.73603e-09, 0.732589, 0, -0.732589, 8.73603e-09, -1.06581e-14, -1.06581e-14, 5.29396e-23, 0.732589, -88.787, 4.28285, 3.53099)
+texture_albedo = ExtResource("24_0dc7a")
+
+[node name="Decal10" type="Decal" parent="GrafittiTagsDeko"]
+transform = Transform3D(1.08295e-08, 0.908144, 0, -0.90238, 1.07608e-08, -0.102159, -0.102159, 1.21824e-09, 0.90238, -50.9028, 4.31196, 3.33296)
+layers = 2
+texture_albedo = ExtResource("24_qbqb5")
+
+[node name="Decal11" type="Decal" parent="GrafittiTagsDeko"]
+transform = Transform3D(0.636121, 0, 0, 0, 0.636121, 5.32907e-15, 0, -5.32907e-15, 0.636121, 1.03696, -0.0659237, 0.76833)
+texture_albedo = ExtResource("26_8m8dt")
+
+[node name="Decal12" type="Decal" parent="GrafittiTagsDeko"]
+transform = Transform3D(1.29139, 4.55801e-09, 0.094002, -5.72184e-09, 1.03399, -2.07795e-10, -0.130901, -2.30351e-10, 0.927364, -3.40305, -0.255262, 0.507898)
+texture_albedo = ExtResource("27_ehgxk")
+cull_mask = 1048574
+
+[node name="Decal13" type="Decal" parent="GrafittiTagsDeko"]
+transform = Transform3D(0.223582, 4.57367e-09, 0.104634, -4.57367e-09, 0.246854, -1.01727e-09, -0.104634, -1.01726e-09, 0.223582, -5.60705, 2.56812, 0.571465)
+texture_albedo = ExtResource("28_wbi8y")
+
+[node name="Decal14" type="Decal" parent="GrafittiTagsDeko"]
+transform = Transform3D(-1.02447e-08, 0.234371, 0, -0.228873, -1.00044e-08, -0.0504634, -0.0504635, -2.20583e-09, 0.228873, -5.36237, 3.97172, -0.896994)
+texture_albedo = ExtResource("24_0dc7a")
+
+[node name="Decal15" type="Decal" parent="GrafittiTagsDeko"]
+transform = Transform3D(-9.31207e-08, -1.43923, -7.86552e-16, 2.13035, -6.29106e-08, 0.00316041, -0.00316041, 9.33305e-11, 2.13035, 4.29183, 3.43415, 2.9743)
+size = Vector3(2.30774, 1.52234, 2)
+texture_albedo = ExtResource("33_rnsmt")
+
+[node name="Decal16" type="Decal" parent="GrafittiTagsDeko"]
+transform = Transform3D(0.691564, 6.5353e-10, 0.0158058, -7.70458e-10, 0.586797, -8.90665e-12, -0.0176262, -8.16236e-12, 0.620145, 71.4664, 5.42343, 3.51923)
+texture_albedo = ExtResource("29_s4ovr")
+cull_mask = 1048574
+
+[node name="Decal17" type="Decal" parent="GrafittiTagsDeko"]
+transform = Transform3D(1.01133, -7.32208e-09, -0.151099, 9.133e-09, 0.827917, -6.75264e-10, 0.208939, -7.48262e-10, 0.731367, 68.4502, 5.55539, 3.59861)
+texture_albedo = ExtResource("29_8c5r2")
+cull_mask = 1048574
+
+[node name="Decal18" type="Decal" parent="GrafittiTagsDeko"]
+transform = Transform3D(-6.80009e-08, -1.05099, -8.03546e-17, 1.55202, -4.58321e-08, 0.10665, -0.10665, 3.14943e-09, 1.55202, 88.0383, 2.70471, 3.20661)
+size = Vector3(2.30774, 1.52234, 2)
+texture_albedo = ExtResource("32_6xn0a")
+
+[node name="Decal19" type="Decal" parent="GrafittiTagsDeko"]
+transform = Transform3D(-4.76006e-08, -0.735692, -5.62482e-17, 1.08641, -3.20825e-08, 0.0746547, -0.0746547, 2.2046e-09, 1.08641, 87.2908, 4.35502, 3.19203)
+size = Vector3(2.30774, 1.52234, 2)
+texture_albedo = ExtResource("28_wbi8y")
+
+[node name="Decal20" type="Decal" parent="GrafittiTagsDeko"]
+transform = Transform3D(1.60594, 0, 0, 0, 0.939867, -1.35003e-13, 0, 1.63425e-13, 0.847795, 104.728, 4.83194, 1.8924)
+texture_albedo = ExtResource("22_y2bsm")
+cull_mask = 1048572
+
+[node name="Decal21" type="Decal" parent="GrafittiTagsDeko"]
+transform = Transform3D(0.462911, 0, 0, 0, 0.333872, -5.41789e-14, 0, 7.10543e-14, 0.301165, 103.143, 5.57906, 1.93923)
+texture_albedo = ExtResource("31_oo2sx")
+cull_mask = 1048574
+
+[node name="Decal22" type="Decal" parent="GrafittiTagsDeko"]
+transform = Transform3D(0.696664, 0, 0, 0, 0.458666, -1.54543e-13, 0, 1.42109e-13, 0.677361, 130.353, 5.29065, -2.40815)
+texture_albedo = ExtResource("32_6xn0a")
+cull_mask = 1048574
+
+[node name="Decal23" type="Decal" parent="GrafittiTagsDeko"]
+transform = Transform3D(1.8662, 0.00756171, -8.38035e-10, -0.0298378, 0.472945, 6.42331e-12, 1.30425e-09, 2.80131e-12, 1.19926, 139.825, 5.62394, 1.34355)
+texture_albedo = ExtResource("33_rnsmt")
+cull_mask = 1048574
+
+[node name="Decal24" type="Decal" parent="GrafittiTagsDeko"]
+transform = Transform3D(0.833673, -3.09695e-09, -0.0639089, 3.86289e-09, 0.67211, -1.47748e-10, 0.088373, -1.63521e-10, 0.60289, 67.4522, 5.90615, 2.89178)
+texture_albedo = ExtResource("33_vy87c")
+cull_mask = 1048574
+
+[node name="Decal25" type="Decal" parent="GrafittiTagsDeko"]
+transform = Transform3D(-3.63395e-08, -0.561646, -4.29413e-17, 0.829395, -2.44926e-08, 0.0569933, -0.0569933, 1.68305e-09, 0.829395, 87.7136, 4.47402, 3.14526)
+size = Vector3(2.30774, 1.52234, 2)
+texture_albedo = ExtResource("33_vy87c")
+
+[node name="Decal26" type="Decal" parent="GrafittiTagsDeko"]
+transform = Transform3D(0.544919, -6.59584e-09, -0.206365, 9.21396e-09, 0.418248, -1.68401e-09, 0.210791, -1.23118e-09, 0.533475, 106.421, 5.152, 1.37605)
+texture_albedo = ExtResource("34_u5w0j")
+cull_mask = 1048574
+
+[node name="Decal27" type="Decal" parent="GrafittiTagsDeko"]
+transform = Transform3D(0.500732, 1.83075e-09, 0.0960644, -3.81804e-09, 0.243725, -3.63604e-10, -0.0873468, -1.58417e-10, 0.550708, 104.664, 5.26964, 0.891043)
+texture_albedo = ExtResource("34_u5w0j")
+cull_mask = 1048574
+
+[node name="Decal28" type="Decal" parent="GrafittiTagsDeko"]
+transform = Transform3D(1.41247, 0.00783308, -6.36983e-10, -0.0225833, 0.489917, 4.87077e-12, 9.87145e-10, 2.89901e-12, 0.911545, 139.825, 5.50424, 2.19403)
+texture_albedo = ExtResource("33_vy87c")
+cull_mask = 1048574
+
+[node name="Decal29" type="Decal" parent="GrafittiTagsDeko"]
+transform = Transform3D(-5.83079e-08, -0.594426, -5.11161e-28, 1.33382, -2.59811e-08, 0.0170416, -0.0170416, 3.31947e-10, 1.33382, 161.293, 7.95648, -1.20693)
+texture_albedo = ExtResource("36_tifp4")
+cull_mask = 1048574
+
+[node name="Decal30" type="Decal" parent="GrafittiTagsDeko"]
+transform = Transform3D(-5.83079e-08, 0.594426, 1.02232e-27, -1.26458, -2.46323e-08, -0.42452, -0.42452, -8.2691e-09, 1.26458, 159.016, 7.95796, 2.62668)
+texture_albedo = ExtResource("26_8m8dt")
+cull_mask = 1048574
+
+[node name="Decal31" type="Decal" parent="GrafittiTagsDeko"]
+transform = Transform3D(-5.00021e-08, 0.509752, -1.22708e-15, -1.12749, -2.1962e-08, 0.193151, 0.193151, 3.76232e-09, 1.12749, 159.016, 7.28917, -0.750445)
+texture_albedo = ExtResource("24_qbqb5")
+cull_mask = 1048574
+
+[node name="Decal32" type="Decal" parent="GrafittiTagsDeko"]
+transform = Transform3D(1.40476, 0.0105064, -6.36983e-10, -0.0224601, 0.65712, 4.86722e-12, 9.81759e-10, 3.92575e-12, 0.911545, 164.07, 4.77945, 2.80167)
+texture_albedo = ExtResource("18_ghnm4")
+cull_mask = 1048574
+
+[node name="Decal33" type="Decal" parent="GrafittiTagsDeko"]
+transform = Transform3D(1.06326, 0.0104656, -6.36983e-10, -0.0169982, 0.654494, 0.0134907, 0.000251599, -0.00968748, 0.911445, 175.176, 3.84926, 2.94413)
+texture_albedo = ExtResource("29_s4ovr")
+cull_mask = 1048570
+
+[node name="Decal34" type="Decal" parent="GrafittiTagsDeko"]
+transform = Transform3D(1.06326, 0.0104656, -6.36983e-10, -0.0170001, 0.654566, 4.86722e-12, 7.43093e-10, 3.96483e-12, 0.911545, 175.523, 5.26078, 3.56419)
+texture_albedo = ExtResource("33_vy87c")
+cull_mask = 1048574
+
+[node name="Decal35" type="Decal" parent="GrafittiTagsDeko"]
+transform = Transform3D(1.00443, 0.00988645, 0.299025, -0.0170001, 0.654566, -2.21808e-09, -0.348796, -0.00343315, 0.861103, 176.722, 5.33071, 3.34713)
+texture_albedo = ExtResource("27_ehgxk")
+cull_mask = 1048574
+
+[node name="Decal36" type="Decal" parent="GrafittiTagsDeko"]
+transform = Transform3D(1.06326, 0.0104656, -6.36983e-10, -0.0170001, 0.654566, 4.86722e-12, 7.43094e-10, 3.95417e-12, 0.911545, 177.143, 2.37579, 3.74144)
+texture_albedo = ExtResource("32_6xn0a")
+cull_mask = 1048574
+
+[node name="Decal37" type="Decal" parent="GrafittiTagsDeko"]
+transform = Transform3D(0.972078, 0.00956803, -0.369334, -0.0170001, 0.654566, -3.41223e-09, 0.430806, 0.00424037, 0.833371, 175.377, 3.67524, 3.40308)
+texture_albedo = ExtResource("32_6xn0a")
+cull_mask = 1048570
+
+[node name="Decal38" type="Decal" parent="GrafittiTagsDeko"]
+transform = Transform3D(-4.975e-08, 0.517833, -8.99285e-16, -1.13506, -2.25738e-08, 0.0617338, 0.0838116, 1.66683e-09, 0.836058, 192.605, 4.00746, 3.31802)
+texture_albedo = ExtResource("22_y2bsm")
+cull_mask = 1048574
+
+[node name="Decal39" type="Decal" parent="GrafittiTagsDeko"]
+transform = Transform3D(-3.16676e-08, 0.439719, -1.12615e-15, -0.723818, -1.92034e-08, -0.0307532, -0.0307292, -8.15269e-10, 0.724382, 192.343, 4.98043, 3.86718)
+texture_albedo = ExtResource("24_0dc7a")
+cull_mask = 1048574
+
+[node name="Decal40" type="Decal" parent="GrafittiTagsDeko"]
+transform = Transform3D(2.89319, 9.50669e-09, 0.217488, -1.63868e-08, 1.6925, -6.13419e-10, -0.374886, -6.1334e-10, 1.67847, -0.447639, -1.42986, 0.273863)
+texture_albedo = ExtResource("33_rnsmt")
+
+[node name="Decal41" type="Decal" parent="GrafittiTagsDeko"]
+transform = Transform3D(0.436159, -5.19166e-09, -0.118772, 5.19166e-09, 0.452042, -6.94227e-10, 0.118772, -6.94241e-10, 0.436159, 1.561, -0.10858, -0.240847)
+texture_albedo = ExtResource("34_u5w0j")
+
+[node name="Decal42" type="Decal" parent="GrafittiTagsDeko"]
+transform = Transform3D(0.44292, 3.94952e-09, 0.0903545, -3.94951e-09, 0.452042, -3.9873e-10, -0.0903545, -3.98733e-10, 0.44292, -1.36787, -0.108579, -0.664726)
+texture_albedo = ExtResource("34_u5w0j")
+
+[node name="Decal43" type="Decal" parent="GrafittiTagsDeko"]
+transform = Transform3D(-1.47046e-07, 2.27266, 0, -3.364, -9.93412e-08, 0.0058713, 0.0058713, 1.73383e-10, 3.364, 54.809, 1.49247, 2.66138)
+layers = 2
+size = Vector3(2.30774, 1.52234, 2)
+texture_albedo = ExtResource("33_rnsmt")
+cull_mask = 1048574
+
+[node name="Decal44" type="Decal" parent="GrafittiTagsDeko"]
+transform = Transform3D(0.80751, -1.88985e-09, -0.0771877, 3.74165e-09, 0.41014, -1.78453e-10, 0.0855996, -9.97797e-11, 0.728156, 68.4851, 5.66805, 1.2852)
+texture_albedo = ExtResource("32_6xn0a")
+cull_mask = 1048574
+
+[node name="End Zone" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1265.14, 0, 0)
+script = ExtResource("40_20pom")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="End Zone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6709, 9.39942, 2.17218)
+shape = SubResource("BoxShape3D_mmcbe")
+
+[node name="Death Zone" parent="." instance=ExtResource("41_y4el1")]
+
+[node name="Death Zone2" parent="." instance=ExtResource("41_y4el1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 980.776, 0, 0)
+
+[node name="CollisionShape3D" parent="Death Zone2" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.9116, 0, 0)
+
+[connection signal="body_entered" from="End Zone" to="End Zone" method="_on_body_entered"]
+[connection signal="body_entered" from="Death Zone" to="Death Zone" method="_on_body_entered"]
+[connection signal="body_entered" from="Death Zone2" to="Death Zone2" method="_on_body_entered"]
+
+[editable path="Falling Box/a_movingp"]
+[editable path="Death Zone2"]

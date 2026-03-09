@@ -1,0 +1,44 @@
+[gd_scene load_steps=8 format=3 uid="uid://vd0x2jqayagh"]
+
+[ext_resource type="PackedScene" uid="uid://xd6o87yi52d1" path="res://Assets/Star/Star.blend" id="1_4ba0q"]
+[ext_resource type="Script" path="res://Scripts/Objects/star.gd" id="1_j065l"]
+[ext_resource type="Shader" uid="uid://dqdxfmfclhbem" path="res://Assets/Star/Star.tres" id="2_34fsy"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_23kn2"]
+render_priority = 0
+shader = ExtResource("2_34fsy")
+shader_parameter/rim_sharpness = 1.202
+shader_parameter/emission_color = Color(1, 1, 1, 1)
+shader_parameter/emission_amount = 3.382
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_6bykt"]
+radius = 0.60421
+
+[sub_resource type="Animation" id="Animation_mlkkm"]
+resource_name = "respawn"
+length = 4.0
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_v6dm1"]
+_data = {
+"respawn": SubResource("Animation_mlkkm")
+}
+
+[node name="Collectible_Star" instance=ExtResource("1_4ba0q")]
+script = ExtResource("1_j065l")
+
+[node name="Star" parent="." index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_23kn2")
+
+[node name="Area3D" type="Area3D" parent="." index="1"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0"]
+transform = Transform3D(1.33739, 0, 0, 0, 1.61317, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("SphereShape3D_6bykt")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="2"]
+libraries = {
+"": SubResource("AnimationLibrary_v6dm1")
+}
+
+[connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

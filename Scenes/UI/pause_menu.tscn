@@ -1,0 +1,253 @@
+[gd_scene load_steps=19 format=3 uid="uid://cu081fjyljs4d"]
+
+[ext_resource type="Script" path="res://Scripts/UI/pause_menu.gd" id="1_6mrgn"]
+[ext_resource type="Shader" path="res://Assets/Shader/pause_menu.gdshader" id="2_sc2tq"]
+[ext_resource type="Texture2D" uid="uid://mmw7tewbjkco" path="res://Assets/UI/PauseMenu_DARKER_placeholder.png" id="3_0yk53"]
+[ext_resource type="Texture2D" uid="uid://coh7j66uinagj" path="res://Assets/UI/Pause Menu/resume_button.png" id="4_s2nt8"]
+[ext_resource type="Texture2D" uid="uid://dn7ifeuj7cghh" path="res://Assets/UI/Pause Menu/resume_HOVER_button.png" id="5_mhurn"]
+[ext_resource type="Texture2D" uid="uid://b4pqtgxgvk3k6" path="res://Assets/UI/Pause Menu/checkpoint_button.png" id="6_0i0e6"]
+[ext_resource type="Texture2D" uid="uid://02yic3fdlepp" path="res://Assets/UI/Pause Menu/checkpoint_HOVER_button.png" id="7_res5i"]
+[ext_resource type="Texture2D" uid="uid://dnxatn62m1fi3" path="res://Assets/UI/Pause Menu/restart_button.png" id="8_2q80s"]
+[ext_resource type="Texture2D" uid="uid://cdwigl33ec1c2" path="res://Assets/UI/Pause Menu/restart_HOVER_button.png" id="9_gchgl"]
+[ext_resource type="Texture2D" uid="uid://bqbadsixwbju3" path="res://Assets/UI/Pause Menu/option.png" id="10_6qv46"]
+[ext_resource type="Texture2D" uid="uid://bop7e5nr652ix" path="res://Assets/UI/Pause Menu/quit_button.png" id="10_fj8hg"]
+[ext_resource type="Texture2D" uid="uid://bsi7sib7qb8gj" path="res://Assets/UI/Pause Menu/quit_HOVER_button.png" id="11_0dup2"]
+[ext_resource type="Texture2D" uid="uid://dc1pmxt2q3jb7" path="res://Assets/UI/Pause Menu/option_gelb.png" id="11_aus08"]
+[ext_resource type="Script" path="res://Scenes/UI/options_2.gd" id="14_cqjf4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4wdf6"]
+shader = ExtResource("2_sc2tq")
+shader_parameter/lod = 0.0
+
+[sub_resource type="Animation" id="Animation_wy4cx"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:material:shader_parameter/lod")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MarginContainer:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_yj0i8"]
+resource_name = "blur"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:material:shader_parameter/lod")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.8]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MarginContainer:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_prwhc"]
+_data = {
+"RESET": SubResource("Animation_wy4cx"),
+"blur": SubResource("Animation_yj0i8")
+}
+
+[node name="PauseMenu" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+script = ExtResource("1_6mrgn")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_4wdf6")
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -54.5
+offset_top = -122.0
+offset_right = 54.5
+offset_bottom = 122.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer"]
+layout_mode = 2
+texture = ExtResource("3_0yk53")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Resume" type="TextureButton" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("4_s2nt8")
+texture_hover = ExtResource("5_mhurn")
+
+[node name="Checkpoint" type="TextureButton" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("6_0i0e6")
+texture_hover = ExtResource("7_res5i")
+
+[node name="Restart Level" type="TextureButton" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("8_2q80s")
+texture_hover = ExtResource("9_gchgl")
+
+[node name="Options" type="TextureButton" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("10_6qv46")
+texture_hover = ExtResource("11_aus08")
+
+[node name="Quit" type="TextureButton" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("10_fj8hg")
+texture_hover = ExtResource("11_0dup2")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer"]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+script = ExtResource("14_cqjf4")
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Master" type="VBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer2"]
+layout_mode = 2
+
+[node name="Text" type="RichTextLabel" parent="MarginContainer/MarginContainer/VBoxContainer2/Master"]
+layout_mode = 2
+focus_mode = 2
+text = "Master Volume
+"
+fit_content = true
+scroll_active = false
+selection_enabled = true
+
+[node name="MasterSlider" type="HSlider" parent="MarginContainer/MarginContainer/VBoxContainer2/Master"]
+layout_mode = 2
+min_value = -30.0
+max_value = 0.0
+
+[node name="Music" type="VBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer2"]
+layout_mode = 2
+
+[node name="Text" type="RichTextLabel" parent="MarginContainer/MarginContainer/VBoxContainer2/Music"]
+layout_mode = 2
+focus_mode = 2
+text = "Music Volume
+"
+fit_content = true
+scroll_active = false
+selection_enabled = true
+
+[node name="MusicSlider" type="HSlider" parent="MarginContainer/MarginContainer/VBoxContainer2/Music"]
+layout_mode = 2
+min_value = -30.0
+max_value = 0.0
+
+[node name="SFX" type="VBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer2"]
+layout_mode = 2
+
+[node name="Text" type="RichTextLabel" parent="MarginContainer/MarginContainer/VBoxContainer2/SFX"]
+layout_mode = 2
+focus_mode = 2
+text = "SFX Volume
+"
+fit_content = true
+scroll_active = false
+selection_enabled = true
+
+[node name="SFXSlider" type="HSlider" parent="MarginContainer/MarginContainer/VBoxContainer2/SFX"]
+layout_mode = 2
+min_value = -30.0
+max_value = 0.0
+
+[node name="Ambience" type="VBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer2"]
+layout_mode = 2
+
+[node name="Text" type="RichTextLabel" parent="MarginContainer/MarginContainer/VBoxContainer2/Ambience"]
+layout_mode = 2
+focus_mode = 2
+text = "Ambience Volume
+"
+fit_content = true
+scroll_active = false
+selection_enabled = true
+
+[node name="AmbienceSlider" type="HSlider" parent="MarginContainer/MarginContainer/VBoxContainer2/Ambience"]
+layout_mode = 2
+min_value = -30.0
+max_value = 0.0
+
+[node name="Fullscreen" type="CheckBox" parent="MarginContainer/MarginContainer/VBoxContainer2"]
+layout_mode = 2
+text = "Fullscreen"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_prwhc")
+}
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Checkpoint" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Restart Level" to="." method="_on_restart_level_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
+[connection signal="visibility_changed" from="MarginContainer/MarginContainer" to="MarginContainer/MarginContainer" method="_on_visibility_changed"]
+[connection signal="value_changed" from="MarginContainer/MarginContainer/VBoxContainer2/Master/MasterSlider" to="MarginContainer/MarginContainer" method="_on_master_slider_value_changed"]
+[connection signal="value_changed" from="MarginContainer/MarginContainer/VBoxContainer2/Music/MusicSlider" to="MarginContainer/MarginContainer" method="_on_music_slider_value_changed"]
+[connection signal="value_changed" from="MarginContainer/MarginContainer/VBoxContainer2/SFX/SFXSlider" to="MarginContainer/MarginContainer" method="_on_sfx_slider_value_changed"]
+[connection signal="value_changed" from="MarginContainer/MarginContainer/VBoxContainer2/Ambience/AmbienceSlider" to="MarginContainer/MarginContainer" method="_on_ambience_slider_value_changed"]
+[connection signal="toggled" from="MarginContainer/MarginContainer/VBoxContainer2/Fullscreen" to="MarginContainer/MarginContainer" method="_on_fullscreen_toggled"]

@@ -1,0 +1,28 @@
+extends PlayerState
+
+func enter(previous_state_path: String, data := {}) -> void:
+	var input_direction_x := Input.get_axis("Left", "Right")
+	player.animationPlayer.play("walljump")
+	
+	player.doubleJump = false 
+	player.velocity.y = player.WALLJUMP_VELOCITY
+	player.velocity.x = (player.SPRINT_SPEED*  player.WALLJUMP_BOOST) * -input_direction_x
+
+func physics_update(_delta: float) -> void:
+	var input_direction_x := Input.get_axis("Left", "Right")
+	if Input.is_action_pressed("Shift") :
+		player.velocity.x += (player.SPRINT_SPEED * player.Aerial_Acceleration) * input_direction_x
+		player.velocity.x = clamp(player.velocity.x , -player.MAX_SPEEDRUN , player.MAX_SPEEDRUN)
+	else :
+		player.velocity.x += (player.SPEED * player.Aerial_Acceleration) * input_direction_x
+		player.velocity.x = clamp(player.velocity.x , -player.MAX_SPEED , player.MAX_SPEED)
+		
+	player.velocity += player.get_gravity() * _delta
+	
+	player.move_and_slide()
+	
+	if Input.is_action_just_pressed("Jump") and player.is_on_wall_only() and input_direction_x != 0:
+		finished.emit(WALLJUMP)
+
+	if player.velocity.y <= 0:
+		finished.emit(FALLING)

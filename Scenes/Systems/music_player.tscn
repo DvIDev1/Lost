@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://7s6p7p4xbl5d"]
+
+[ext_resource type="Script" path="res://Scripts/System/SoundSystem/music_player.gd" id="1_e06kf"]
+
+[node name="MusicPlayer" type="AudioStreamPlayer"]
+process_mode = 3
+bus = &"Music"
+script = ExtResource("1_e06kf")

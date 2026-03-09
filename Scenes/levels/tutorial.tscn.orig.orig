@@ -1,0 +1,736 @@
+[gd_scene load_steps=31 format=3 uid="uid://bhe0wck4msta1"]
+
+[ext_resource type="Script" path="res://Scripts/System/level.gd" id="1_f7527"]
+[ext_resource type="PackedScene" uid="uid://bqlk38pxrmvnk" path="res://Scenes/Gameplay/Player/player.tscn" id="1_sptyk"]
+[ext_resource type="PackedScene" uid="uid://cbu4by1qg22ab" path="res://Scenes/Gameplay/Camera.tscn" id="2_ihd5c"]
+[ext_resource type="PackedScene" uid="uid://dwerqttsnswmx" path="res://Scenes/Gameplay/Objects/movable_platform.tscn" id="4_14jfo"]
+[ext_resource type="PackedScene" uid="uid://vd0x2jqayagh" path="res://Scenes/Gameplay/Objects/star.tscn" id="4_t5q64"]
+[ext_resource type="PackedScene" uid="uid://cu081fjyljs4d" path="res://Scenes/UI/pause_menu.tscn" id="5_3ssnd"]
+[ext_resource type="PackedScene" uid="uid://bfbtyhf0rtm6a" path="res://Scenes/Gameplay/Objects/check_point.tscn" id="6_4cugr"]
+[ext_resource type="PackedScene" uid="uid://srigikppaktx" path="res://Scenes/Gameplay/Objects/breakable_platform.tscn" id="8_nunl7"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rgdca"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tq7lp"]
+albedo_color = Color(1, 0.809754, 0.51232, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_63ww8"]
+albedo_color = Color(1, 0.549394, 0.987732, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2pc25"]
+albedo_color = Color(0, 0.923046, 0.924921, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b2cos"]
+albedo_color = Color(0.890187, 0.386949, 0.275301, 1)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_s1c4q"]
+
+[sub_resource type="Sky" id="Sky_xvkoe"]
+sky_material = SubResource("ProceduralSkyMaterial_s1c4q")
+
+[sub_resource type="Environment" id="Environment_83dj7"]
+background_mode = 2
+sky = SubResource("Sky_xvkoe")
+
+[sub_resource type="Curve3D" id="Curve3D_28vjh"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 253.7, 1, 0, 0, 0, 0, 0, 0, 0, 253.7, 12.037, 0),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="Curve3D_c2er7"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 263, 6.5, 0, 0, 0, 0, 0, 0, 0, 263, 11.687, 0),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="Curve3D_b735h"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 324, 12.5, 0, 0, 0, 0, 0, 0, 0, 337, 12.5, 0),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="Curve3D_2g7f8"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 413, 1, 0, 0, 0, 0, 0, 0, 0, 413, 11.888, 0),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="Curve3D_kmccd"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 425, 1, 0, 0, 0, 0, 0, 0, 0, 425, 11.788, 0),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="Curve3D_v54gb"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 444, 13.25, 0, 0, 0, 0, 0, 0, 0, 472, 13.25, 0),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="Curve3D_nwp73"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 543.5, 1, 0, 0, 0, 0, 0, 0, 0, 543.5, 12, 0),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="Curve3D_6jawf"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 648, 1, 0, 0, 0, 0, 0, 0, 0, 648, 8.835, 0),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="Curve3D_1b4ja"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 703, 1, 0, 0, 0, 0, 0, 0, 0, 703, 6.443, 0),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_esy3r"]
+size = Vector3(2.25, 2.75, 1)
+
+[sub_resource type="Curve3D" id="Curve3D_w41r2"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 795.75, 1.2, 0, 0, 0, 0, 0, 0, 0, 795.75, 14.805, 0),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="Curve3D_h6s0h"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 949.5, 1, 0, 0, 0, 0, 0, 0, 0, 949.5, 5.945, 0),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="Curve3D_8h3yh"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 1085, 1.75, 0, 0, 0, 0, 0, 0, 0, 1114, 1.75, 0),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="Curve3D_73hgt"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 1129.5, 1.25, 0, 0, 0, 0, 0, 0, 0, 1129.5, 7.535, 0),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[node name="Tutorial" type="Node"]
+script = ExtResource("1_f7527")
+
+[node name="Wände Hintergrund" type="Node3D" parent="."]
+visible = false
+
+[node name="Hintergrund Jumping" type="CSGBox3D" parent="Wände Hintergrund"]
+transform = Transform3D(0.175, 0, 0, 0, 13.5, -1.74846e-07, 0, 2.36042e-06, 1, 97.7633, 28.678, -40)
+use_collision = true
+size = Vector3(1406.88, 4.1846, 1)
+material = SubResource("StandardMaterial3D_rgdca")
+
+[node name="Hintergrund Moving Platforms" type="CSGBox3D" parent="Wände Hintergrund"]
+transform = Transform3D(0.175, 0, 0, 0, 13.5, -1.74846e-07, 0, 2.36042e-06, 1, 357.309, 28.678, -40)
+use_collision = true
+size = Vector3(1366.19, 4.1846, 1)
+material = SubResource("StandardMaterial3D_tq7lp")
+
+[node name="Hintergrund Double Jump" type="CSGBox3D" parent="Wände Hintergrund"]
+transform = Transform3D(0.175, 0, 0, 0, 13.5, -1.74846e-07, 0, 2.36042e-06, 1, 619.482, 28.678, -40)
+use_collision = true
+size = Vector3(1502.04, 4.1846, 1)
+material = SubResource("StandardMaterial3D_63ww8")
+
+[node name="Hintergrund Walljump" type="CSGBox3D" parent="Wände Hintergrund"]
+transform = Transform3D(0.175, 0, 0, 0, 13.5, -1.74846e-07, 0, 2.36042e-06, 1, 873.181, 28.678, -40)
+use_collision = true
+size = Vector3(1309.18, 4.1846, 1)
+material = SubResource("StandardMaterial3D_2pc25")
+
+[node name="Hintergrund Fragile Platforms" type="CSGBox3D" parent="Wände Hintergrund"]
+transform = Transform3D(0.175, 0, 0, 0, 13.5, -1.74846e-07, 0, 2.36042e-06, 1, 1111.25, 28.678, -40)
+use_collision = true
+size = Vector3(1339.57, 4.1846, 1)
+material = SubResource("StandardMaterial3D_b2cos")
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="."]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_83dj7")
+
+[node name="Boden" type="CSGBox3D" parent="."]
+<<<<<<< working copy
+transform = Transform3D(3.30321, 0, 0, 0, 1, -1.48143e-05, 0, 1.74846e-07, 84.7278, 621.613, -1.766e-08, 0.100883)
+visible = false
+=======
+transform = Transform3D(3.30321, 0, 0, 0, 1, -1.48143e-05, 0, 1.74846e-07, 84.7278, 194.821, 0, 0)
+use_collision = true
+size = Vector3(138.235, 1, 0.0609741)
+
+[node name="Boden2" type="CSGBox3D" parent="."]
+transform = Transform3D(3.30321, 0, 0, 0, 1, -1.48143e-05, 0, 1.74846e-07, 84.7278, 491.567, -12, 0)
+use_collision = true
+size = Vector3(52.3556, 1, 0.0609741)
+
+[node name="Boden3" type="CSGBox3D" parent="."]
+transform = Transform3D(3.30321, 0, 0, 0, 1, -1.48143e-05, 0, 1.74846e-07, 84.7278, 764.787, 0, 0)
+>>>>>>> merge rev
+use_collision = true
+size = Vector3(132.713, 1, 0.0609741)
+
+[node name="Boden4" type="CSGBox3D" parent="."]
+transform = Transform3D(3.30321, 0, 0, 0, 1, -1.48143e-05, 0, 1.74846e-07, 84.7278, 1017.26, -18.8003, 0)
+use_collision = true
+size = Vector3(28.1041, 1, 0.0609741)
+
+[node name="Boden5" type="CSGBox3D" parent="."]
+transform = Transform3D(3.30321, 0, 0, 0, 1, -1.48143e-05, 0, 1.74846e-07, 84.7278, 1155.74, 0, 0)
+use_collision = true
+size = Vector3(53.9583, 1, 0.0609741)
+
+[node name="Player" parent="." instance=ExtResource("1_sptyk")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 25.5003, 22.4008, 0)
+jump_height = 5
+Aerial_Acceleration = 0.02
+BONUS_GRAVITY = 3.0
+
+[node name="CameraMan" parent="." node_paths=PackedStringArray("FocusedCharacter") instance=ExtResource("2_ihd5c")]
+transform = Transform3D(1, 0, 0, 0, 0.990268, 0.139173, 0, -0.139173, 0.990268, 764.764, 6.38984, 26.5)
+FocusedCharacter = NodePath("../Player")
+yOffset = Vector3(0, 9, 0)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="PauseMenu" parent="CanvasLayer" instance=ExtResource("5_3ssnd")]
+
+[node name="Part 1 Jump" type="Node3D" parent="."]
+visible = false
+
+[node name="Platform3" type="CSGBox3D" parent="Part 1 Jump"]
+transform = Transform3D(0.175, 0, 0, 0, 13.5, -1.74846e-07, 0, 2.36042e-06, 1, 6.75, 9, 0)
+use_collision = true
+size = Vector3(290.215, 1.26935, 1)
+
+[node name="Platform4" type="CSGBox3D" parent="Part 1 Jump"]
+transform = Transform3D(0.15, 0, 0, 0, 13, -1.74846e-07, 0, 2.273e-06, 1, -25, 16.5, 0)
+use_collision = true
+size = Vector3(88.0015, 2.45343, 1)
+
+[node name="Platform2" type="CSGBox3D" parent="Part 1 Jump"]
+transform = Transform3D(0.096, 0, 0, 0, 5.497, -1.74847e-07, 0, 9.61132e-07, 1, 66.5, 4.25, 0)
+use_collision = true
+size = Vector3(97.3362, 1.34194, 1)
+
+[node name="Placeholder movable 7" type="CSGBox3D" parent="Part 1 Jump"]
+transform = Transform3D(0.065, 0, 0, 0, 1, -1.74845e-07, 0, 1.74845e-07, 1, 46.5, 13, 0)
+use_collision = true
+size = Vector3(109.458, 1.08948, 1)
+
+[node name="Placeholder movable 1" type="CSGBox3D" parent="Part 1 Jump"]
+transform = Transform3D(0.05, 0, 0, 0, 2.15, -1.74846e-07, 0, 3.75918e-07, 1, 60.1, 2.5, 0)
+use_collision = true
+size = Vector3(87.2686, 1.92841, 1)
+
+[node name="Platform8" type="CSGBox3D" parent="Part 1 Jump"]
+transform = Transform3D(0.1, 0, 0, 0, 6, -1.74847e-07, 0, 1.04908e-06, 1, 87, 3.75, 0)
+use_collision = true
+size = Vector3(75.1377, 1.11197, 1)
+
+[node name="Placeholder movable 4" type="CSGBox3D" parent="Part 1 Jump"]
+transform = Transform3D(0.065, 0, 0, 0, 1.035, -1.74845e-07, 0, 1.80965e-07, 1, 104, 7.5, 0)
+use_collision = true
+size = Vector3(75.8798, 1.08948, 1)
+
+[node name="Placeholder movable 6" type="CSGBox3D" parent="Part 1 Jump"]
+transform = Transform3D(0.065, 0, 0, 0, 1.035, -1.74845e-07, 0, 1.80965e-07, 1, 120, 7.5, 0)
+use_collision = true
+size = Vector3(75.8798, 1.08948, 1)
+
+[node name="Placeholder movable 5" type="CSGBox3D" parent="Part 1 Jump"]
+transform = Transform3D(0.05, 0, 0, 0, 3.5, -1.74846e-07, 0, 6.1196e-07, 1, 73, 2.25, 0)
+use_collision = true
+size = Vector3(71.8965, 1.05511, 1)
+
+[node name="Placeholder movable 8" type="CSGBox3D" parent="Part 1 Jump"]
+transform = Transform3D(0.05, 0, 0, 0, 3.5, -1.74846e-07, 0, 6.1196e-07, 1, 92.435, 2.25, 0)
+use_collision = true
+size = Vector3(71.8965, 1.05511, 1)
+
+[node name="Platform7" type="CSGBox3D" parent="Part 1 Jump"]
+transform = Transform3D(0.1, 0, 0, 0, 5.5, -1.74846e-07, 0, 9.61651e-07, 1, 168, 3.5, 0)
+use_collision = true
+size = Vector3(50, 1.08948, 1)
+
+[node name="Platform9" type="CSGBox3D" parent="Part 1 Jump"]
+transform = Transform3D(0.1, 0, 0, 0, 4, -1.74846e-07, 0, 6.99382e-07, 1, 187.817, 2.5, 0)
+use_collision = true
+size = Vector3(50, 1.08948, 1)
+
+[node name="Platform6" type="CSGBox3D" parent="Part 1 Jump"]
+transform = Transform3D(0.1, 0, 0, 0, 5.5, -1.74846e-07, 0, 9.61652e-07, 1, 136, 3.5, 0)
+use_collision = true
+size = Vector3(50, 1.08948, 1)
+
+[node name="Platform10" type="CSGBox3D" parent="Part 1 Jump"]
+transform = Transform3D(0.25, 0, 0, 0, 8, -1.74845e-07, 0, 1.39876e-06, 1, 176.5, 4.5, 0)
+use_collision = true
+size = Vector3(50, 1.08948, 1)
+
+[node name="Placeholder movable 2" type="CSGBox3D" parent="Part 1 Jump"]
+transform = Transform3D(0.15, 0, 0, 0, 1, -1.74845e-07, 0, 1.74845e-07, 1, 153.328, 7.5, 0)
+use_collision = true
+size = Vector3(75.8798, 1.08948, 1)
+
+[node name="Placeholder movable 3" type="CSGBox3D" parent="Part 1 Jump"]
+transform = Transform3D(0.05, 0, 0, 0, 2.5, -1.74846e-07, 0, 4.37115e-07, 1, 164, 1.75, 0)
+use_collision = true
+size = Vector3(75.8798, 1.50079, 1)
+
+[node name="Moving Part 1" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.2096, 0, 0)
+visible = false
+
+[node name="Platform9" type="CSGBox3D" parent="Moving Part 1"]
+transform = Transform3D(0.1, 0, 0, 0, 12, -1.74846e-07, 0, 2.09815e-06, 1, 196.3, 6, 0)
+use_collision = true
+size = Vector3(50, 1.08948, 1)
+
+[node name="moving placeholder3" type="CSGBox3D" parent="Moving Part 1"]
+transform = Transform3D(0.0304653, 0, 0, 0, 25, -1.74846e-07, 0, 4.37115e-06, 1, 283, 14.5, 0)
+use_collision = true
+size = Vector3(143.663, 0.215874, 1)
+
+[node name="Platform17" type="CSGBox3D" parent="Moving Part 1"]
+transform = Transform3D(0.17, 0, 0, 0, 38.5, -1.74846e-07, 0, 6.73156e-06, 1, 289.5, 15.5, 0)
+use_collision = true
+size = Vector3(50, 0.195283, 1)
+
+[node name="Platform13" type="CSGBox3D" parent="Moving Part 1"]
+transform = Transform3D(0.172223, 0, 0, 0, 24.6953, -2.03256e-07, 0, 4.31786e-06, 1.16249, 202.75, 3.12, 0)
+use_collision = true
+size = Vector3(45.0975, 0.195283, 1)
+
+[node name="Platform16" type="CSGBox3D" parent="Moving Part 1"]
+transform = Transform3D(0.34, 0, 0, 0, 57, -1.74846e-07, 0, 9.96621e-06, 1, 276, 6, 0)
+use_collision = true
+size = Vector3(104.119, 0.195283, 1)
+
+[node name="Platform14" type="CSGBox3D" parent="Moving Part 1"]
+transform = Transform3D(0.152928, 0, 0, 0, 15.1983, -2.20345e-07, 0, 2.65735e-06, 1.26022, 210.395, 2.08292, -0.193067)
+use_collision = true
+size = Vector3(50, 0.195283, 1)
+
+[node name="moving placeholder2" type="CSGBox3D" parent="Moving Part 1"]
+transform = Transform3D(0.101228, 0, 0, 0, 9.35437, -2.20345e-07, 0, 1.63557e-06, 1.26022, 216.812, 1.479, -0.193067)
+use_collision = true
+size = Vector3(50, 0.195283, 1)
+
+[node name="Platform10" type="CSGBox3D" parent="Moving Part 1"]
+transform = Transform3D(0.254758, 0, 0, 0, 7.87456, -2.20345e-07, 0, 1.37683e-06, 1.26022, 218.315, 10.6393, -0.193067)
+use_collision = true
+size = Vector3(51.4124, 0.195283, 1)
+
+[node name="Platform11" type="CSGBox3D" parent="Moving Part 1"]
+transform = Transform3D(0.254758, 0, 0, 0, 7.87456, -2.20345e-07, 0, 1.37683e-06, 1.26022, 242.392, 10.6393, -0.193067)
+use_collision = true
+size = Vector3(50, 0.195283, 1)
+
+[node name="Platform18" type="CSGBox3D" parent="Moving Part 1"]
+transform = Transform3D(0.1, 0, 0, 0, 5.25, -1.74846e-07, 0, 9.17941e-07, 1, 310, 15.5, 0)
+use_collision = true
+size = Vector3(50, 0.195283, 1)
+
+[node name="Platform19" type="CSGBox3D" parent="Moving Part 1"]
+transform = Transform3D(0.1, 0, 0, 0, 5.25, -1.74846e-07, 0, 9.17941e-07, 1, 330, 7.6, 0)
+use_collision = true
+size = Vector3(50, 0.195283, 1)
+
+[node name="Platform20" type="CSGBox3D" parent="Moving Part 1"]
+transform = Transform3D(0.15, 0, 0, 0, 62, -1.74846e-07, 0, 1.08404e-05, 1, 357, 6.5, 0)
+use_collision = true
+size = Vector3(50, 0.189927, 1)
+
+[node name="Platform22" type="CSGBox3D" parent="Moving Part 1"]
+transform = Transform3D(0.215, 0, 0, 0, 5, -1.74846e-07, 0, 8.74229e-07, 1, 378, 12, 0)
+use_collision = true
+size = Vector3(50, 0.195283, 1)
+
+[node name="Platform21" type="CSGBox3D" parent="Moving Part 1"]
+transform = Transform3D(0.215, 0, 0, 0, 5, -1.74846e-07, 0, 8.74229e-07, 1, 414, 12, 0)
+use_collision = true
+size = Vector3(50, 0.195283, 1)
+
+[node name="Movable Platform" parent="." node_paths=PackedStringArray("path") instance=ExtResource("4_14jfo")]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 253.7, 1, 0)
+path = NodePath("../Path3D")
+
+[node name="Path3D" type="Path3D" parent="."]
+curve = SubResource("Curve3D_28vjh")
+
+[node name="Movable Platform2" parent="." node_paths=PackedStringArray("path") instance=ExtResource("4_14jfo")]
+transform = Transform3D(-7.43094e-08, -0.7, 0, 1.7, -3.0598e-08, 0, 0, 0, 1, 263, 6.5, 0)
+path = NodePath("../Path3D2")
+
+[node name="Path3D2" type="Path3D" parent="."]
+curve = SubResource("Curve3D_c2er7")
+
+[node name="Movable Platform3" parent="." node_paths=PackedStringArray("path") instance=ExtResource("4_14jfo")]
+transform = Transform3D(-8.74228e-08, -0.8, 0, 2, -3.49691e-08, 0, 0, 0, 1, 324, 12.5, 0)
+path = NodePath("../Path3D3")
+
+[node name="Path3D3" type="Path3D" parent="."]
+curve = SubResource("Curve3D_b735h")
+
+[node name="Movable Platform4" parent="." node_paths=PackedStringArray("path") instance=ExtResource("4_14jfo")]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 413, 1, 0)
+path = NodePath("../Path3D4")
+
+[node name="Path3D4" type="Path3D" parent="."]
+curve = SubResource("Curve3D_2g7f8")
+
+[node name="Movable Platform6" parent="." node_paths=PackedStringArray("path") instance=ExtResource("4_14jfo")]
+transform = Transform3D(-5.24537e-08, -0.8, 0, 1.2, -3.49691e-08, 0, 0, 0, 1, 425, 1, 0)
+path = NodePath("../Path3D6")
+
+[node name="Path3D6" type="Path3D" parent="."]
+curve = SubResource("Curve3D_kmccd")
+
+[node name="Movable Platform5" parent="." node_paths=PackedStringArray("path") instance=ExtResource("4_14jfo")]
+transform = Transform3D(-6.55671e-08, -0.75, 0, 1.5, -3.27835e-08, 0, 0, 0, 1, 444, 13.25, 0)
+path = NodePath("../Path3D5")
+
+[node name="Path3D5" type="Path3D" parent="."]
+curve = SubResource("Curve3D_v54gb")
+
+[node name="Movable Platform7" parent="." node_paths=PackedStringArray("path") instance=ExtResource("4_14jfo")]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 543.5, 1, 0)
+path = NodePath("../Path3D7")
+
+[node name="Path3D7" type="Path3D" parent="."]
+curve = SubResource("Curve3D_nwp73")
+
+[node name="Star" parent="." instance=ExtResource("4_t5q64")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 493.5, 14.5, 0)
+
+[node name="Double Jump 1" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60.0965, 0, 0)
+visible = false
+
+[node name="Platform23" type="CSGBox3D" parent="Double Jump 1"]
+transform = Transform3D(0.215, 0, 0, 0, 5, -1.74846e-07, 0, 8.74229e-07, 1, 451.586, 12, 0)
+use_collision = true
+size = Vector3(50, 0.195283, 1)
+
+[node name="Platform24" type="CSGBox3D" parent="Double Jump 1"]
+transform = Transform3D(0.215, 0, 0, 0, 5, -1.74846e-07, 0, 8.74229e-07, 1, 472.124, 12, 0)
+use_collision = true
+size = Vector3(50, 0.195283, 1)
+
+[node name="Platform25" type="CSGBox3D" parent="Double Jump 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 489.5, 6.75, 0)
+use_collision = true
+size = Vector3(50, 1.13915, 0.968273)
+
+[node name="Platform26" type="CSGBox3D" parent="Double Jump 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 526.678, 3.66367, -5.39633e-07)
+use_collision = true
+size = Vector3(61.834, 0.578001, 0.968273)
+
+[node name="Platform29" type="CSGBox3D" parent="Double Jump 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 580.696, 4.90943, -3.21816e-07)
+use_collision = true
+size = Vector3(61.834, 0.804503, 0.968273)
+
+[node name="Platform30" type="CSGBox3D" parent="Double Jump 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 573.948, 3.58118, -5.54055e-07)
+use_collision = true
+size = Vector3(26.5939, 0.563003, 0.968273)
+
+[node name="Platform27" type="CSGBox3D" parent="Double Jump 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 519.5, 2.5, 0)
+use_collision = true
+size = Vector3(33.7825, 0.369903, 0.968273)
+
+[node name="Platform28" type="CSGBox3D" parent="Double Jump 1"]
+transform = Transform3D(0.2, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 513.3, 1.5, 0)
+use_collision = true
+size = Vector3(35.6609, 0.199112, 0.968273)
+
+[node name="Star2" parent="." instance=ExtResource("4_t5q64")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 627.5, 5, 0)
+
+[node name="CheckPoint" parent="." instance=ExtResource("6_4cugr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 550, 17, 0)
+
+[node name="Double Jump 2" type="Node3D" parent="."]
+visible = false
+
+[node name="Platform31" type="CSGBox3D" parent="Double Jump 2"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 672, 8.5, 0)
+use_collision = true
+size = Vector3(60.1963, 0.106571, 0.968273)
+
+[node name="Platform32" type="CSGBox3D" parent="Double Jump 2"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 688.873, 9, 0)
+use_collision = true
+size = Vector3(34.6406, 0.223329, 0.968273)
+
+[node name="Platform33" type="CSGBox3D" parent="Double Jump 2"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 692.43, 4.50831, -5.88825e-07)
+use_collision = true
+size = Vector3(13.7261, 0.730206, 0.968273)
+
+[node name="Platform34" type="CSGBox3D" parent="Double Jump 2"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 697.373, 3.75, 0)
+use_collision = true
+size = Vector3(52.8785, 0.580534, 0.968273)
+
+[node name="Platform35" type="CSGBox3D" parent="Double Jump 2"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 741.464, 5.05667, 2.28466e-07)
+use_collision = true
+size = Vector3(60.9622, 0.818111, 0.968273)
+
+[node name="Star3" parent="." instance=ExtResource("4_t5q64")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 659, 10, 0)
+
+[node name="Movable Platform8" parent="." node_paths=PackedStringArray("path") instance=ExtResource("4_14jfo")]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 648, 1, 0)
+path = NodePath("../Path3D8")
+
+[node name="Path3D8" type="Path3D" parent="."]
+curve = SubResource("Curve3D_6jawf")
+
+[node name="Movable Platform9" parent="." node_paths=PackedStringArray("path") instance=ExtResource("4_14jfo")]
+transform = Transform3D(-4.37114e-08, -0.75, 0, 1, -3.27835e-08, 0, 0, 0, 1, 703, 1, 0)
+path = NodePath("../Path3D9")
+
+[node name="Path3D9" type="Path3D" parent="."]
+curve = SubResource("Curve3D_1b4ja")
+
+[node name="Star4" parent="." instance=ExtResource("4_t5q64")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 713.5, 8.75, 0)
+
+[node name="Star5" parent="." instance=ExtResource("4_t5q64")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 726.111, 11.0023, 0)
+
+[node name="WallJump 1" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 723, 10, 0)
+visible = false
+
+[node name="Platform36" type="CSGBox3D" parent="WallJump 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 49, 4.25, 0)
+use_collision = true
+size = Vector3(72.2801, 1.3673, 0.968273)
+
+[node name="Platform37" type="CSGBox3D" parent="WallJump 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 65.5, -2, 0)
+use_collision = true
+size = Vector3(72.2801, 1.3673, 0.968273)
+
+[node name="Platform38" type="CSGBox3D" parent="WallJump 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 87, 1, 0)
+use_collision = true
+size = Vector3(53.7211, 0.158232, 0.968273)
+
+[node name="Platform39" type="CSGBox3D" parent="WallJump 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 131, -5, 0)
+use_collision = true
+size = Vector3(364.401, 0.778255, 0.968273)
+
+[node name="Platform40" type="CSGBox3D" parent="WallJump 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 118.5, 29.945, 9.5203e-07)
+use_collision = true
+size = Vector3(153.12, 4.24243, 0.968273)
+
+[node name="Platform41" type="CSGBox3D" parent="WallJump 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 147, 8.25, 0)
+use_collision = true
+size = Vector3(146.46, 1.66501, 0.968273)
+
+[node name="Platform42" type="CSGBox3D" parent="WallJump 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 133, 46.5175, 9.64716e-07)
+use_collision = true
+size = Vector3(41.2635, 1.23242, 0.968273)
+
+[node name="Platform43" type="CSGBox3D" parent="WallJump 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 144.5, 39.5467, 9.69824e-07)
+use_collision = true
+size = Vector3(108.994, 2.51274, 0.968273)
+
+[node name="Platform44" type="CSGBox3D" parent="WallJump 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 184, 12.5, 0)
+use_collision = true
+size = Vector3(342.473, 3.97186, 0.968273)
+
+[node name="Platform45" type="CSGBox3D" parent="WallJump 1"]
+transform = Transform3D(0.120381, 0, 0, 0, 7.76982, -1.74846e-07, 0, 1.35852e-06, 1, 225, 28, 0)
+use_collision = true
+size = Vector3(53.6713, 0.229232, 0.968273)
+
+[node name="Platform48" type="CSGBox3D" parent="WallJump 1"]
+transform = Transform3D(0.120381, 0, 0, 0, 7.76982, -1.74846e-07, 0, 1.35852e-06, 1, 225, 12, 0)
+use_collision = true
+size = Vector3(53.6713, 0.229232, 0.968273)
+
+[node name="Platform47" type="CSGBox3D" parent="WallJump 1"]
+transform = Transform3D(0.120381, 0, 0, 0, 7.76982, -1.74846e-07, 0, 1.35852e-06, 1, 246, 20, 0)
+use_collision = true
+size = Vector3(53.6713, 0.229232, 0.968273)
+
+[node name="Platform49" type="CSGBox3D" parent="WallJump 1"]
+transform = Transform3D(0.120381, 0, 0, 0, 7.76982, -1.74846e-07, 0, 1.35852e-06, 1, 246, 4, 0)
+use_collision = true
+size = Vector3(53.6713, 0.229232, 0.968273)
+
+[node name="Platform52" type="CSGBox3D" parent="WallJump 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 231.996, -6.48963, 2.96947e-07)
+use_collision = true
+size = Vector3(57.9103, 0.538021, 0.968273)
+
+[node name="Platform46" type="CSGBox3D" parent="WallJump 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 251, 18.5, 0)
+use_collision = true
+size = Vector3(21.1351, 3.78363, 0.968273)
+
+[node name="Platform50" type="CSGBox3D" parent="WallJump 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 260, 6.29736, -8.65947e-07)
+use_collision = true
+size = Vector3(27.6608, 2.88315, 0.968273)
+
+[node name="Platform51" type="CSGBox3D" parent="WallJump 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 265.934, 20.894, 0)
+use_collision = true
+size = Vector3(53.6713, 0.229232, 0.968273)
+
+[node name="Fragile 1" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 725.477, 13.6984, 0)
+visible = false
+
+[node name="Platform53" type="CSGBox3D" parent="Fragile 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 336.5, 2.5, 0)
+use_collision = true
+size = Vector3(136.001, 2.88315, 0.968273)
+
+[node name="Platform54" type="CSGBox3D" parent="Fragile 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 366.381, 13, 0)
+use_collision = true
+size = Vector3(161.127, 3.48357, 0.968273)
+
+[node name="Platform55" type="CSGBox3D" parent="Fragile 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 398.073, -9.28594, -2.69044e-06)
+use_collision = true
+size = Vector3(56.1729, 0.685833, 0.968273)
+
+[node name="Platform57" type="CSGBox3D" parent="Fragile 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 450, -10, 0)
+use_collision = true
+size = Vector3(50.7491, 0.54067, 0.968273)
+
+[node name="Platform58" type="CSGBox3D" parent="Fragile 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 494, -10, 0)
+use_collision = true
+size = Vector3(50.7491, 0.54067, 0.968273)
+
+[node name="Platform59" type="CSGBox3D" parent="Fragile 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 482.5, 4.51171, 7.74058e-08)
+use_collision = true
+size = Vector3(11.053, 1.30803, 0.968273)
+
+[node name="RigidBody3D" type="RigidBody3D" parent="Fragile 1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 480.609, -1.37249, -1.11286e-06)
+
+[node name="Platform60" type="CSGBox3D" parent="Fragile 1/RigidBody3D"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 0, 0, 0)
+use_collision = true
+size = Vector3(15, 0.25, 1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fragile 1/RigidBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013916, 0.000907898, 0)
+shape = SubResource("BoxShape3D_esy3r")
+
+[node name="Platform56" type="CSGBox3D" parent="Fragile 1"]
+transform = Transform3D(0.15, 0, 0, 0, 11, -1.74846e-07, 0, 1.9233e-06, 1, 391.924, -10.1015, -2.83304e-06)
+use_collision = true
+size = Vector3(26.1134, 0.537547, 0.968273)
+
+[node name="Movable Platform10" parent="." node_paths=PackedStringArray("path") instance=ExtResource("4_14jfo")]
+transform = Transform3D(-6.25116e-08, -0.726099, 0, 1.4301, -3.17388e-08, 0, 0, 0, 1, 795.75, 1.2, 0)
+path = NodePath("../Path3D10")
+
+[node name="Path3D10" type="Path3D" parent="."]
+curve = SubResource("Curve3D_w41r2")
+
+[node name="CheckPoint2" parent="." instance=ExtResource("6_4cugr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 987, 35, 0)
+
+[node name="CheckPoint3" parent="." instance=ExtResource("6_4cugr")]
+transform = Transform3D(4.91023, 0, 0, 0, 4.91023, 0, 0, 0, 4.91023, 790.8, 18.8481, -0.02606)
+
+[node name="CheckPoint4" parent="." instance=ExtResource("6_4cugr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 351, 21, 0)
+
+[node name="Decal2" type="Decal" parent="CheckPoint4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.62377, 0)
+
+[node name="CheckPoint5" parent="." instance=ExtResource("6_4cugr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 915, 47, 0)
+
+[node name="Movable Platform11" parent="." node_paths=PackedStringArray("path") instance=ExtResource("4_14jfo")]
+transform = Transform3D(-4.58532e-08, -0.5, 0, 1.049, -2.18557e-08, 0, 0, 0, 0.917, 949.5, 1, 0)
+path = NodePath("../Path3D11")
+
+[node name="Path3D11" type="Path3D" parent="."]
+curve = SubResource("Curve3D_h6s0h")
+
+[node name="Breakable Platform" parent="." instance=ExtResource("8_nunl7")]
+transform = Transform3D(1.91771, 0, 0, 0, 1, 0, 0, 0, 1, 1007, 32, 0)
+
+[node name="Breakable Platform2" parent="." instance=ExtResource("8_nunl7")]
+transform = Transform3D(1.91771, 0, 0, 0, 1, 0, 0, 0, 1, 1037, 32, 0)
+
+[node name="Star6" parent="." instance=ExtResource("4_t5q64")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1024, 34, 0)
+
+[node name="Breakable Platform3" parent="." instance=ExtResource("8_nunl7")]
+transform = Transform3D(1.75, 0, 0, 0, 1, 0, 0, 0, 1, 1076.13, 25, 0)
+
+[node name="Breakable Platform4" parent="." instance=ExtResource("8_nunl7")]
+transform = Transform3D(1.75, 0, 0, 0, 1, 0, 0, 0, 1, 1076.13, 17, 0)
+
+[node name="Breakable Platform5" parent="." instance=ExtResource("8_nunl7")]
+transform = Transform3D(1.75, 0, 0, 0, 1, 0, 0, 0, 1, 1076.17, 8.96091, 0)
+
+[node name="Movable Platform12" parent="." node_paths=PackedStringArray("path") instance=ExtResource("4_14jfo")]
+transform = Transform3D(-1.09278e-07, -0.75, 0, 2.5, -3.27835e-08, 0, 0, 0, 1, 1085, 1.75, 0)
+path = NodePath("../Path3D12")
+
+[node name="Path3D12" type="Path3D" parent="."]
+curve = SubResource("Curve3D_8h3yh")
+
+[node name="Movable Platform13" parent="." node_paths=PackedStringArray("path") instance=ExtResource("4_14jfo")]
+transform = Transform3D(-5.68248e-08, -0.75, 0, 1.3, -3.27835e-08, 0, 0, 0, 1, 1129.5, 1.25, 0)
+path = NodePath("../Path3D13")
+
+[node name="Path3D13" type="Path3D" parent="."]
+curve = SubResource("Curve3D_73hgt")
+
+[node name="Breakable Platform6" parent="." instance=ExtResource("8_nunl7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1142, 8, 0)
+
+[node name="Breakable Platform7" parent="." instance=ExtResource("8_nunl7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1157, 8, 0)
+
+[node name="Breakable Platform8" parent="." instance=ExtResource("8_nunl7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1192, 7.25, 0)
+
+[node name="Breakable Platform9" parent="." instance=ExtResource("8_nunl7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1205, 10.5, 0)

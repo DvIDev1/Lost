@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://cdxcveoss3d2f"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tpdxh"]
+size = Vector3(1.10804, 2.62555, 1)
+
+[node name="falling box" type="RigidBody3D"]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(0.360564, 0, 0, 0, 1.69982, 0, 0, 0, 1, -0.0454102, 0.276855, 0)
+size = Vector3(3.0752, 1.55371, 1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0413628, 0.28891, 0)
+shape = SubResource("BoxShape3D_tpdxh")

@@ -1,0 +1,152 @@
+[gd_scene load_steps=15 format=3 uid="uid://dwerqttsnswmx"]
+
+[ext_resource type="Script" path="res://Scripts/Objects/movable_platform.gd" id="1_2kmc6"]
+[ext_resource type="Shader" uid="uid://dqdxfmfclhbem" path="res://Assets/Star/Star.tres" id="2_y7vil"]
+[ext_resource type="PackedScene" uid="uid://cf2djpeov2xt1" path="res://Assets/environment/housestuff/more platforms/a_movingp.glb" id="3_ss5ty"]
+[ext_resource type="Material" uid="uid://dg2w7eegtilqd" path="res://Assets/Shader/outlines.tres" id="4_64a4s"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7a8yu"]
+albedo_color = Color(0.898039, 0.917647, 0.368627, 0.858824)
+emission = Color(0.955058, 0.988605, 0.543519, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jvjkn"]
+size = Vector3(1, 4.33856, 1)
+
+[sub_resource type="Animation" id="Animation_t6k0d"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Platform:material:emission_enabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Platform:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0.1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_l1hch"]
+resource_name = "glow"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Platform:material:emission_enabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Platform:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.599337, 0.6, 0.7, 0.8, 0.803291, 0.9, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0.1, 0), Vector3(0, 0, 0), Vector3(0, 0.2, 0), Vector3(0, 0, 0), Vector3(0, 0.1, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0.1, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0.2, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jxkyt"]
+_data = {
+"RESET": SubResource("Animation_t6k0d"),
+"glow": SubResource("Animation_l1hch")
+}
+
+[sub_resource type="Curve" id="Curve_3cxcw"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.494444, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_ks5rs"]
+curve = SubResource("Curve_3cxcw")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_6jg6i"]
+particle_flag_align_y = true
+emission_shape_scale = Vector3(0.5, 2, 0.5)
+emission_shape = 3
+emission_box_extents = Vector3(0, 1.7, 2)
+spread = 90.0
+initial_velocity_min = 0.5
+initial_velocity_max = 0.5
+orbit_velocity_min = 2.0
+orbit_velocity_max = 2.0
+gravity = Vector3(0, 0.5, 0)
+scale_min = 0.0
+scale_curve = SubResource("CurveTexture_ks5rs")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_au1pa"]
+render_priority = 0
+shader = ExtResource("2_y7vil")
+shader_parameter/rim_sharpness = 3.0
+shader_parameter/emission_color = Color(1, 1, 1, 1)
+shader_parameter/emission_amount = 5.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_hnqjj"]
+material = SubResource("ShaderMaterial_au1pa")
+size = Vector3(0.2, 0.2, 0.2)
+
+[node name="Movable Platform" type="CharacterBody3D" groups=["Movable_Platform"]]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0)
+collision_layer = 3
+collision_mask = 2
+axis_lock_linear_z = true
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+script = ExtResource("1_2kmc6")
+TimeToReach = 3
+backOut = true
+
+[node name="Platform" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+visible = false
+size = Vector3(1, 4.5, 1)
+material = SubResource("StandardMaterial3D_7a8yu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_jvjkn")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_jxkyt")
+}
+
+[node name="MoveParticles" type="GPUParticles3D" parent="."]
+emitting = false
+amount = 24
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_6jg6i")
+draw_pass_1 = SubResource("BoxMesh_hnqjj")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 5.0
+
+[node name="a_movingp" parent="." instance=ExtResource("3_ss5ty")]
+transform = Transform3D(-1.92107e-10, 1, 9.91022e-08, -0.00439489, -4.37114e-08, 2.26719, 1.19909, 0, 0.00830967, 0.298104, 0.0952769, 0.0153341)
+
+[node name="moving" parent="a_movingp" index="0"]
+material_overlay = ExtResource("4_64a4s")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+
+[editable path="a_movingp"]

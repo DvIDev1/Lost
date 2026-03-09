@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://ucawj4thr74"]
+
+[ext_resource type="Script" path="res://Scenes/levels/death_zone.gd" id="1_rw4cj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ektvh"]
+size = Vector3(132, 1, 1)
+
+[node name="Death Zone" type="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 425.776, 0, 0)
+script = ExtResource("1_rw4cj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.4116, 0, 0)
+shape = SubResource("BoxShape3D_ektvh")
