@@ -5,6 +5,7 @@ Atmospheric 2D Platformer
 - Created in Godot
 - All Coding done by me
 - Music Made in FL Studio
+- SFX by [Vladi](https://www.linkedin.com/in/vladyslav-safi-740466182/)
 
 The goal of this project was to know how to work with a Team and to get better at Godot i heavily focused on Movement 
 
